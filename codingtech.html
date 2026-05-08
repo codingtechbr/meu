@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diogo Souza | CodingTech — Tecnologia, IA e Investigação Digital</title>
+<meta name="description" content="Especialista em Tecnologia, Inteligência Artificial e Investigação Digital. Desenvolvimento de sistemas, suporte em TI, automações e soluções digitais modernas.">
+<meta name="keywords" content="tecnologia, inteligência artificial, investigação digital, desenvolvimento de sistemas, suporte TI, Bahia">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --neon: #00d4ff;
+  --neon2: #0099cc;
+  --neon-glow: rgba(0,212,255,0.4);
+  --bg: #050709;
+  --bg2: #080c10;
+  --bg3: #0d1117;
+  --glass: rgba(0,212,255,0.04);
+  --glass-border: rgba(0,212,255,0.15);
+  --white: #f0f4f8;
+  --gray: #8899aa;
+  --dark-gray: #1a2230;
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--neon);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  mix-blend-mode: screen;
+  transition: transform 0.1s;
+  box-shadow: 0 0 20px var(--neon), 0 0 40px var(--neon);
+}
+.cursor-ring {
+  width: 40px; height: 40px;
+  border: 1px solid rgba(0,212,255,0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99998;
+  transition: all 0.15s ease;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--neon2); border-radius: 4px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+  background: rgba(5,7,9,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: all 0.3s;
+}
+nav.scrolled { background: rgba(5,7,9,0.95); }
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+}
+.logo-icon {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--neon), var(--neon2));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+  color: var(--bg);
+  font-weight: 900;
+  box-shadow: 0 0 20px var(--neon-glow);
+}
+.logo span { color: var(--neon); }
+
+.nav-links {
+  display: flex; gap: 2rem; list-style: none;
+}
+.nav-links a {
+  color: var(--gray);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-4px; left:0;
+  width:0; height:1px; background:var(--neon);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--neon); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: transparent;
+  border: 1px solid var(--neon);
+  color: var(--neon);
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+.nav-cta:hover {
+  background: var(--neon);
+  color: var(--bg);
+  box-shadow: 0 0 30px var(--neon-glow);
+}
+
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger span { width:24px; height:2px; background:var(--neon); display:block; transition:all 0.3s; }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0 5%;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(0,180,255,0.06) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 50% at 20% 80%, rgba(0,80,150,0.05) 0%, transparent 60%);
+}
+
+canvas#particles {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+}
+
+.grid-overlay {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+
+.scanline {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.15) 2px,
+    rgba(0,0,0,0.15) 4px
+  );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding-top: 70px;
+}
+
+.hero-text { }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  padding: 6px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--neon);
+  letter-spacing: 0.15em;
+  margin-bottom: 28px;
+  backdrop-filter: blur(10px);
+}
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--neon);
+  border-radius: 50%;
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%,100%{box-shadow:0 0 0 0 var(--neon-glow);}
+  50%{box-shadow:0 0 0 6px transparent;}
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+.hero-headline .glow-word {
+  color: var(--neon);
+  text-shadow: 0 0 40px var(--neon-glow), 0 0 80px rgba(0,212,255,0.2);
+}
+.hero-headline .line2 {
+  display: block;
+  color: var(--gray);
+  font-size: 0.7em;
+  font-weight: 300;
+  margin-top: 4px;
+  letter-spacing: 0.02em;
+}
+
+.hero-sub {
+  color: var(--gray);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 40px;
+}
+
+.hero-btns {
+  display: flex; gap: 16px; flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--neon);
+  color: var(--bg);
+  padding: 14px 28px;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  box-shadow: 0 0 30px var(--neon-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 60px var(--neon-glow), 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--white);
+  padding: 14px 28px;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+.btn-secondary:hover {
+  border-color: var(--neon);
+  color: var(--neon);
+  background: rgba(0,212,255,0.05);
+}
+
+/* HERO STATS */
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 56px;
+}
+.stat-item { }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--neon);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--gray);
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+/* HERO VISUAL */
+.hero-visual {
+  position: relative;
+  display: flex; justify-content: center; align-items: center;
+}
+
+.profile-frame {
+  position: relative;
+  width: 380px; height: 380px;
+}
+.profile-glow {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%,100%{opacity:0.5; transform:scale(1);}
+  50%{opacity:1; transform:scale(1.1);}
+}
+
+.profile-ring {
+  position: absolute; inset: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  animation: spin-slow 20s linear infinite;
+}
+.profile-ring::before {
+  content:'';
+  position: absolute;
+  top: -3px; left: 50%;
+  transform: translateX(-50%);
+  width: 6px; height: 6px;
+  background: var(--neon);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--neon);
+}
+.profile-ring2 {
+  position: absolute;
+  inset: -20px;
+  border: 1px dashed rgba(0,212,255,0.2);
+  border-radius: 50%;
+  animation: spin-slow 30s linear infinite reverse;
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+.profile-img-wrap {
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--bg3), var(--dark-gray));
+  border: 2px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+}
+.profile-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.9) contrast(1.05);
+}
+.profile-placeholder {
+  font-size: 8rem;
+  color: var(--neon);
+  opacity: 0.3;
+}
+
+.floating-card {
+  position: absolute;
+  background: rgba(13,17,23,0.9);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  backdrop-filter: blur(20px);
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  animation: float 4s ease-in-out infinite;
+}
+.floating-card:nth-child(2) { animation-delay: 1.5s; }
+.floating-card:nth-child(3) { animation-delay: 0.8s; }
+@keyframes float {
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+.floating-card .icon { color: var(--neon); font-size: 1rem; }
+.card-top { top: 10px; right: -30px; }
+.card-bottom { bottom: 60px; left: -50px; }
+.card-mid { top: 50%; right: -60px; transform: translateY(-50%); }
+
+/* SECTIONS */
+section { padding: 100px 5%; }
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--neon);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::before {
+  content:'';
+  width: 30px; height: 1px;
+  background: var(--neon);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.section-title .accent { color: var(--neon); }
+.section-sub {
+  color: var(--gray);
+  font-size: 1rem;
+  max-width: 600px;
+  margin-bottom: 60px;
+}
+
+/* DIVIDER */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-glow), transparent);
+  margin: 0 5%;
+}
+
+/* SERVICES */
+#services { background: var(--bg2); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 32px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+  cursor: default;
+}
+.service-card::before {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(0,212,255,0.05), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.service-card:hover {
+  border-color: rgba(0,212,255,0.4);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,212,255,0.1), 0 0 0 1px rgba(0,212,255,0.2);
+}
+.service-card:hover::before { opacity: 1; }
+
+.service-icon {
+  width: 52px; height: 52px;
+  background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(0,150,200,0.1));
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  color: var(--neon);
+  margin-bottom: 20px;
+  transition: all 0.3s;
+}
+.service-card:hover .service-icon {
+  box-shadow: 0 0 30px var(--neon-glow);
+}
+
+.service-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+.service-desc {
+  font-size: 0.85rem;
+  color: var(--gray);
+  line-height: 1.6;
+}
+.service-arrow {
+  margin-top: 20px;
+  color: var(--neon);
+  font-size: 0.8rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono);
+}
+.service-card:hover .service-arrow { opacity: 1; }
+
+/* ABOUT STRIP */
+#about-strip {
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+.about-strip-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.about-img-side {
+  position: relative;
+}
+.about-terminal {
+  background: var(--bg3);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+.terminal-bar {
+  background: rgba(0,212,255,0.05);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.t-dot { width:10px;height:10px;border-radius:50%; }
+.t-dot.r{background:#ff5f56;} .t-dot.y{background:#febc2e;} .t-dot.g{background:#28c840;}
+.terminal-title { color:var(--gray); font-size:0.7rem; margin-left:8px; }
+.terminal-body { padding: 20px; }
+.t-line { margin-bottom: 6px; color: var(--gray); }
+.t-line .prompt { color: var(--neon); margin-right: 8px; }
+.t-line .cmd { color: var(--white); }
+.t-line .out { color: #5fad56; }
+.t-line .val { color: #e5c07b; }
+.cursor-blink {
+  display:inline-block; width:8px; height:14px;
+  background:var(--neon); animation:blink 1s infinite; vertical-align:middle;
+}
+@keyframes blink { 0%,49%{opacity:1;}50%,100%{opacity:0;} }
+
+.about-text-side {}
+.timeline {
+  margin-top: 40px;
+  position: relative;
+  padding-left: 24px;
+}
+.timeline::before {
+  content:''; position:absolute; left:0; top:8px; bottom:0;
+  width:1px; background:linear-gradient(180deg, var(--neon), transparent);
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 28px;
+}
+.tl-item::before {
+  content:''; position:absolute; left:-28px; top:6px;
+  width:8px; height:8px;
+  border-radius:50%; background:var(--neon);
+  box-shadow: 0 0 10px var(--neon);
+}
+.tl-year {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--neon);
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.tl-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.tl-desc { font-size: 0.85rem; color: var(--gray); }
+
+/* SKILLS */
+.skills-wrap { margin-top: 30px; }
+.skill-row {
+  margin-bottom: 14px;
+}
+.skill-name {
+  display: flex; justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+.skill-name span:last-child { color: var(--neon); font-family: var(--font-mono); }
+.skill-bar {
+  height: 4px;
+  background: rgba(0,212,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon2), var(--neon));
+  border-radius: 4px;
+  box-shadow: 0 0 10px var(--neon-glow);
+  width: 0;
+  transition: width 1.5s ease;
+}
+
+/* SERVICES DETAIL */
+#services-detail { background: var(--bg3); }
+.svc-tabs {
+  display: flex; gap: 4px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 50px;
+  width: fit-content;
+}
+.svc-tab {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+  background: transparent;
+}
+.svc-tab.active, .svc-tab:hover {
+  background: var(--neon);
+  color: var(--bg);
+}
+.svc-panel { display: none; }
+.svc-panel.active { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.svc-item {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 24px;
+  transition: all 0.3s;
+}
+.svc-item:hover {
+  border-color: rgba(0,212,255,0.3);
+  transform: translateY(-3px);
+}
+.svc-item-icon { font-size: 1.5rem; color: var(--neon); margin-bottom: 12px; }
+.svc-item-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
+.svc-item-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.6; }
+
+.ethics-notice {
+  margin-top: 40px;
+  background: rgba(0,212,255,0.04);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-left: 3px solid var(--neon);
+  border-radius: 8px;
+  padding: 16px 20px;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+.ethics-notice i { color: var(--neon); font-size: 1.1rem; }
+
+/* AI SECTION */
+#ai-section {
+  background: var(--bg2);
+  position: relative;
+  overflow: hidden;
+}
+.ai-bg {
+  position: absolute;
+  right: -200px; top: 50%;
+  transform: translateY(-50%);
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(0,212,255,0.05), transparent 70%);
+  pointer-events: none;
+}
+
+.ai-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.ai-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.ai-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s;
+}
+.ai-card:hover {
+  border-color: rgba(0,212,255,0.35);
+  box-shadow: 0 0 30px rgba(0,212,255,0.08);
+  transform: scale(1.02);
+}
+.ai-card-icon { font-size: 1.4rem; color: var(--neon); margin-bottom: 10px; }
+.ai-card-title { font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+.ai-card-desc { font-size: 0.78rem; color: var(--gray); line-height: 1.5; }
+
+/* COURSES */
+#courses { background: var(--bg); }
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.course-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 28px 22px;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.course-card::after {
+  content:'';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.course-card:hover { transform: translateY(-6px); border-color: rgba(0,212,255,0.3); }
+.course-card:hover::after { transform: scaleX(1); }
+.course-icon { font-size: 2rem; color: var(--neon); margin-bottom: 16px; }
+.course-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
+.course-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.6; margin-bottom: 20px; }
+.course-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: transparent;
+  border: 1px solid var(--neon);
+  color: var(--neon);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.course-btn:hover {
+  background: var(--neon);
+  color: var(--bg);
+  box-shadow: 0 0 20px var(--neon-glow);
+}
+
+/* PORTFOLIO */
+#portfolio { background: var(--bg3); }
+.portfolio-filters {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.filter-btn {
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  color: var(--gray);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.filter-btn.active, .filter-btn:hover {
+  border-color: var(--neon);
+  color: var(--neon);
+  background: rgba(0,212,255,0.05);
+}
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.portfolio-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16/10;
+  background: var(--dark-gray);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: all 0.4s;
+}
+.portfolio-item:hover { transform: scale(1.02); border-color: rgba(0,212,255,0.3); }
+.portfolio-thumb {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+  color: var(--neon);
+  opacity: 0.2;
+  position: relative;
+}
+.portfolio-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(5,7,9,0.8));
+  opacity: 0;
+  transition: opacity 0.4s;
+  display: flex; align-items: flex-end;
+  padding: 20px;
+}
+.portfolio-item:hover .portfolio-overlay { opacity: 1; }
+.portfolio-info {}
+.portfolio-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--neon);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+}
+.portfolio-name { font-family: var(--font-display); font-size: 1rem; font-weight: 600; }
+.portfolio-bg-icon {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+  color: var(--neon);
+  opacity: 0.06;
+}
+
+/* TESTIMONIALS */
+#testimonials { background: var(--bg2); }
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.testi-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 28px;
+  transition: all 0.3s;
+  position: relative;
+}
+.testi-card:hover {
+  border-color: rgba(0,212,255,0.25);
+  transform: translateY(-4px);
+}
+.testi-quote {
+  font-size: 2rem;
+  color: var(--neon);
+  opacity: 0.4;
+  font-family: Georgia, serif;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.testi-text {
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.testi-author {
+  display: flex; align-items: center; gap: 12px;
+}
+.testi-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--neon2), var(--dark-gray));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--bg);
+  border: 2px solid var(--glass-border);
+}
+.testi-name { font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; }
+.testi-role { font-size: 0.75rem; color: var(--neon); font-family: var(--font-mono); }
+.stars { color: #ffd700; font-size: 0.8rem; margin-bottom: 14px; }
+
+/* NUMBERS */
+#numbers {
+  background: var(--bg);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  text-align: center;
+}
+.num-item {}
+.num-val {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 800;
+  color: var(--neon);
+  line-height: 1;
+  text-shadow: 0 0 40px var(--neon-glow);
+}
+.num-label {
+  font-size: 0.85rem;
+  color: var(--gray);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.num-divider {
+  width: 1px;
+  background: var(--glass-border);
+}
+
+/* CONTACT */
+#contact { background: var(--bg3); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.contact-info {}
+.contact-links {
+  margin-top: 36px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.contact-link {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--white);
+  transition: all 0.3s;
+}
+.contact-link:hover {
+  border-color: rgba(0,212,255,0.4);
+  background: rgba(0,212,255,0.04);
+  transform: translateX(6px);
+}
+.contact-link-icon {
+  width: 40px; height: 40px;
+  background: rgba(0,212,255,0.1);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--neon);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.contact-link-text {}
+.contact-link-label { font-size: 0.75rem; color: var(--gray); font-family: var(--font-mono); }
+.contact-link-val { font-size: 0.9rem; font-weight: 500; }
+
+/* FORM */
+.contact-form {}
+.form-group { margin-bottom: 20px; }
+.form-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--neon);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.form-input, .form-textarea {
+  width: 100%;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+.form-input:focus, .form-textarea:focus {
+  border-color: rgba(0,212,255,0.5);
+  box-shadow: 0 0 20px rgba(0,212,255,0.08);
+}
+.form-textarea { height: 130px; resize: vertical; }
+.form-input::placeholder, .form-textarea::placeholder { color: var(--gray); }
+
+/* FOOTER */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--glass-border);
+  padding: 50px 5% 30px;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 40px;
+}
+.footer-brand .logo { margin-bottom: 16px; display: inline-flex; }
+.footer-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.7; max-width: 280px; }
+
+.footer-col h4 {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  color: var(--white);
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul a {
+  font-size: 0.85rem;
+  color: var(--gray);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-col ul a:hover { color: var(--neon); }
+
+.footer-bottom {
+  border-top: 1px solid var(--glass-border);
+  padding-top: 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-bottom-text {
+  font-size: 0.8rem;
+  color: var(--gray);
+  font-family: var(--font-mono);
+}
+.footer-social {
+  display: flex; gap: 12px;
+}
+.social-btn {
+  width: 36px; height: 36px;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: all 0.3s;
+}
+.social-btn:hover {
+  border-color: var(--neon);
+  color: var(--neon);
+  background: rgba(0,212,255,0.05);
+  box-shadow: 0 0 15px rgba(0,212,255,0.1);
+}
+
+/* WA FLOAT */
+.wa-float {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  width: 56px; height: 56px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  color: white;
+  text-decoration: none;
+  z-index: 999;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: all 0.3s;
+  animation: wa-pulse 3s ease-in-out infinite;
+}
+.wa-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 40px rgba(37,211,102,0.5);
+}
+@keyframes wa-pulse {
+  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4);}
+  50%{box-shadow:0 4px 30px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.1);}
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(5,7,9,0.9);
+  backdrop-filter: blur(10px);
+  z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: var(--bg3);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 90%;
+  transform: scale(0.9);
+  transition: transform 0.3s;
+}
+.modal-overlay.active .modal-box { transform: scale(1); }
+.modal-close {
+  position: absolute;
+  top: 16px; right: 20px;
+  background: none; border: none;
+  color: var(--gray); font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.modal-close:hover { color: var(--neon); }
+.modal-box { position: relative; }
+.modal-icon { font-size: 2rem; color: var(--neon); margin-bottom: 16px; }
+.modal-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+.modal-desc { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+
+/* MOBILE MENU */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(5,7,9,0.98);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--neon); }
+.mobile-close {
+  position: absolute; top: 24px; right: 24px;
+  background: none; border: none;
+  color: var(--gray); font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ANIMATIONS */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .courses-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { display: none; }
+  .about-strip-inner { grid-template-columns: 1fr; gap: 40px; }
+  .ai-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .numbers-grid { grid-template-columns: 1fr 1fr; }
+  .portfolio-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .svc-panel.active { grid-template-columns: 1fr 1fr; }
+  .svc-tabs { overflow-x: auto; }
+}
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .courses-grid { grid-template-columns: 1fr; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .numbers-grid { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 30px; }
+  .svc-panel.active { grid-template-columns: 1fr; }
+  .hero-headline { font-size: 1.7rem; }
+  section { padding: 70px 4%; }
+  .ai-cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/5575992387468" class="wa-float" target="_blank" title="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobileMenu()"><i class="fas fa-times"></i></button>
+  <a href="#hero" onclick="closeMobileMenu()">Início</a>
+  <a href="#about-strip" onclick="closeMobileMenu()">Sobre</a>
+  <a href="#services-detail" onclick="closeMobileMenu()">Serviços</a>
+  <a href="#courses" onclick="closeMobileMenu()">Cursos</a>
+  <a href="#portfolio" onclick="closeMobileMenu()">Portfólio</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contato</a>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-icon" id="modalIcon"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <br>
+    <a href="https://wa.me/5575992387468" class="btn-primary" style="margin-top:16px;display:inline-flex;" target="_blank">
+      <i class="fab fa-whatsapp"></i> Solicitar via WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="logo">
+    <div class="logo-icon">C</div>
+    CodingTech
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero">Início</a></li>
+    <li><a href="#about-strip">Sobre</a></li>
+    <li><a href="#services-detail">Serviços</a></li>
+    <li><a href="#courses">Cursos</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#contact">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5575992387468" class="nav-cta" target="_blank">
+    <i class="fab fa-whatsapp"></i> WhatsApp
+  </a>
+  <div class="hamburger" onclick="openMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <canvas id="particles"></canvas>
+  <div class="grid-overlay"></div>
+  <div class="scanline"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <div class="dot"></div>
+        <span>Disponível para projetos</span>
+      </div>
+      <h1 class="hero-headline">
+        Tecnologia<br>
+        <span class="glow-word">além do comum.</span>
+        <span class="line2">Sistemas · Inteligência Artificial · Investigação Digital</span>
+      </h1>
+      <p class="hero-sub">
+        Tecnologia, Inteligência Artificial e Investigação Digital aplicadas para pessoas e empresas. Desenvolvimento de sistemas, suporte em TI, automações inteligentes e soluções digitais modernas.
+      </p>
+      <div class="hero-btns">
+        <a href="https://wa.me/5575992387468" class="btn-primary" target="_blank">
+          <i class="fab fa-whatsapp"></i> Fale pelo WhatsApp
+        </a>
+        <a href="#services-detail" class="btn-secondary">
+          <i class="fas fa-arrow-down"></i> Ver Serviços
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num" data-target="150">150+</div>
+          <div class="stat-label">Projetos Entregues</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="8">4+</div>
+          <div class="stat-label">Anos de Experiência</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="30">20+</div>
+          <div class="stat-label">Municípios Atendidos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="profile-frame">
+        <div class="profile-glow"></div>
+        <div class="profile-ring"></div>
+        <div class="profile-ring2"></div>
+        <div class="profile-img-wrap">
+          <div class="profile-placeholder"><i class="fas fa-user"></i></div>
+        </div>
+        <div class="floating-card card-top">
+          <div class="icon"><i class="fas fa-brain"></i></div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:0.7rem;font-weight:700">Inteligência Artificial</div>
+            <div style="font-size:0.65rem;color:var(--neon);font-family:var(--font-mono)">Ativo · Treinamento</div>
+          </div>
+        </div>
+        <div class="floating-card card-bottom">
+          <div class="icon"><i class="fas fa-search"></i></div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:0.7rem;font-weight:700">Investigação Digital</div>
+            <div style="font-size:0.65rem;color:var(--neon);font-family:var(--font-mono)">OSINT · Análise</div>
+          </div>
+        </div>
+        <div class="floating-card card-mid">
+          <div class="icon"><i class="fas fa-check-circle"></i></div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:0.7rem;font-weight:700">+150 Projetos</div>
+            <div style="font-size:0.65rem;color:#28c840;font-family:var(--font-mono)">Concluídos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES OVERVIEW -->
+<section id="services">
+  <div class="section-label">Especialidades</div>
+  <h2 class="section-title">O que posso fazer <span class="accent">por você</span></h2>
+  <p class="section-sub">Soluções completas em tecnologia para transformar sua empresa e vida digital.</p>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-code"></i></div>
+      <div class="service-title">Desenvolvimento de Sites</div>
+      <div class="service-desc">Sites institucionais, landing pages e portais modernos com design premium e performance otimizada.</div>
+      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-layer-group"></i></div>
+      <div class="service-title">Desenvolvimento de Sistemas</div>
+      <div class="service-desc">Sistemas empresariais, dashboards e automações sob medida para otimizar processos.</div>
+      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-brain"></i></div>
+      <div class="service-title">Inteligência Artificial</div>
+      <div class="service-desc">Automações com IA, chatbots inteligentes e treinamento de equipes para o futuro digital.</div>
+      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-search-location"></i></div>
+      <div class="service-title">Investigação Digital</div>
+      <div class="service-desc">Análise OSINT, localização de pessoas e inteligência digital com ética e responsabilidade.</div>
+      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-headset"></i></div>
+      <div class="service-title">Suporte em TI</div>
+      <div class="service-desc">Manutenção, suporte remoto e presencial para clínicas, hospitais e setor público.</div>
+      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-network-wired"></i></div>
+      <div class="service-title">Infraestrutura e Redes</div>
+      <div class="service-desc">Configuração de redes, servidores, segurança digital e infraestrutura corporativa.</div>
+      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div class="service-title">Aulas de Informática</div>
+      <div class="service-desc">Aulas particulares de informática básica, Word, Excel, internet e ferramentas de produtividade.</div>
+      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-robot"></i></div>
+      <div class="service-title">Automação Empresarial</div>
+      <div class="service-desc">Automação de processos, integração de sistemas e fluxos inteligentes para empresas modernas.</div>
+      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NUMBERS -->
+<section id="numbers">
+  <div class="numbers-grid">
+    <div class="num-item fade-up">
+      <div class="num-val" data-target="150">0</div>
+      <div class="num-label">Projetos entregues</div>
+    </div>
+    <div class="num-item fade-up">
+      <div class="num-val" data-target="4">0</div>
+      <div class="num-label">Anos de experiência</div>
+    </div>
+    <div class="num-item fade-up">
+      <div class="num-val" data-target="20">0</div>
+      <div class="num-label">Municípios da Bahia</div>
+    </div>
+    <div class="num-item fade-up">
+      <div class="num-val" data-target="98">0</div>
+      <div class="num-label">% de satisfação</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about-strip">
+  <div class="about-strip-inner">
+    <div class="about-img-side fade-up">
+      <div class="about-terminal">
+        <div class="terminal-bar">
+          <div class="t-dot r"></div>
+          <div class="t-dot y"></div>
+          <div class="t-dot g"></div>
+          <div class="terminal-title">diogo@codingtech ~ profile.sh</div>
+        </div>
+        <div class="terminal-body">
+          <div class="t-line"><span class="prompt">$</span><span class="cmd">cat perfil.txt</span></div>
+          <div class="t-line"><br></div>
+          <div class="t-line"><span class="out">Nome:</span> <span class="val">Diogo Souza</span></div>
+          <div class="t-line"><span class="out">Cargo:</span> <span class="val">Especialista em Tecnologia</span></div>
+          <div class="t-line"><span class="out">Empresa:</span> <span class="val">CodingTech</span></div>
+          <div class="t-line"><span class="out">Localização:</span> <span class="val">Bahia, Brasil</span></div>
+          <div class="t-line"><br></div>
+          <div class="t-line"><span class="prompt">$</span><span class="cmd">ls habilidades/</span></div>
+          <div class="t-line"><span class="out">→ Desenvolvimento Web/Sistemas</span></div>
+          <div class="t-line"><span class="out">→ Inteligência Artificial</span></div>
+          <div class="t-line"><span class="out">→ Investigação Digital (OSINT)</span></div>
+          <div class="t-line"><span class="out">→ Suporte TI · Redes · Infra</span></div>
+          <div class="t-line"><span class="out">→ Automação Empresarial</span></div>
+          <div class="t-line"><br></div>
+          <div class="t-line"><span class="prompt">$</span><span class="cmd">status --disponivel</span></div>
+          <div class="t-line"><span class="out">✔ Disponível para novos projetos</span></div>
+          <div class="t-line"><span class="prompt">$</span> <span class="cursor-blink"></span></div>
+        </div>
+      </div>
+
+      <div class="skills-wrap" style="margin-top:30px;">
+        <div class="skill-row">
+          <div class="skill-name"><span>Desenvolvimento Web</span><span>95%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:95%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name"><span>Inteligência Artificial</span><span>88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name"><span>Investigação Digital</span><span>90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name"><span>Redes e Infraestrutura</span><span>85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name"><span>Suporte Técnico</span><span>98%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:98%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-text-side">
+      <div class="section-label">Sobre Diogo Souza</div>
+      <h2 class="section-title">Uma trajetória construída em <span class="accent">tecnologia real</span></h2>
+      <p style="color:var(--gray);font-size:0.95rem;line-height:1.8;">
+        Com mais de 8 anos de experiência, Diogo Souza é especialista em Tecnologia da Informação, Inteligência Artificial e Investigação Digital. Atuou em clínicas, hospitais e no setor público, desenvolvendo soluções completas para as demandas mais complexas da era digital.
+      </p>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">// INÍCIO DA TRAJETÓRIA</div>
+          <div class="tl-title">Técnico de Suporte em TI</div>
+          <div class="tl-desc">Início na área com foco em suporte técnico, manutenção de hardware e infraestrutura. Atendimento em clínicas, hospitais e órgãos públicos na Bahia.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">// EVOLUÇÃO DIGITAL</div>
+          <div class="tl-title">Desenvolvimento de Sistemas e Web</div>
+          <div class="tl-desc">Expansão para desenvolvimento de sites institucionais, sistemas empresariais, dashboards e landing pages com foco em performance e resultado.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">// INTELIGÊNCIA ARTIFICIAL</div>
+          <div class="tl-title">Projetos em IA e Automação</div>
+          <div class="tl-desc">Implementação de projetos com Inteligência Artificial, chatbots, automações empresariais e imersões em IA para municípios da Bahia.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">// INVESTIGAÇÃO DIGITAL</div>
+          <div class="tl-title">OSINT e Localização de Pessoas</div>
+          <div class="tl-desc">Atuação em investigação digital com técnicas OSINT, análise de informações públicas, localização de pessoas e apoio familiar com responsabilidade e ética.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">// HOJE</div>
+          <div class="tl-title">Fundador · CodingTech</div>
+          <div class="tl-desc">À frente da CodingTech, oferecendo soluções completas em tecnologia para empresas e pessoas que buscam transformação digital real.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES DETAIL -->
+<section id="services-detail">
+  <div class="section-label">Portfólio de Serviços</div>
+  <h2 class="section-title">Soluções <span class="accent">completas</span></h2>
+  <p class="section-sub">Cada serviço é entregue com qualidade premium, ética e comprometimento total com seu resultado.</p>
+
+  <div class="svc-tabs" style="width: 100%;">
+    <button class="svc-tab active" onclick="showTab('dev')">Desenvolvimento</button>
+    <button class="svc-tab" onclick="showTab('ti')">TI &amp; Infraestrutura</button>
+    <button class="svc-tab" onclick="showTab('ai')">Inteligência Artificial</button>
+    <button class="svc-tab" onclick="showTab('osint')">Investigação Digital</button>
+  </div>
+
+  <div class="svc-panel active" id="tab-dev">
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-building"></i></div><div class="svc-item-title">Sites Institucionais</div><div class="svc-item-desc">Presença digital profissional para sua empresa com design moderno e otimizado.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-cogs"></i></div><div class="svc-item-title">Sistemas Empresariais</div><div class="svc-item-desc">Sistemas personalizados para gestão, controle e automação dos processos do seu negócio.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-chart-bar"></i></div><div class="svc-item-title">Dashboards</div><div class="svc-item-desc">Painéis de controle visuais e intuitivos para monitoramento em tempo real.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-rocket"></i></div><div class="svc-item-title">Landing Pages</div><div class="svc-item-desc">Páginas de alta conversão com copy estratégico e design que vende.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-bolt"></i></div><div class="svc-item-title">Automações Web</div><div class="svc-item-desc">Integração de APIs, automação de fluxos e conexão entre sistemas.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-mobile-alt"></i></div><div class="svc-item-title">Design Responsivo</div><div class="svc-item-desc">Sites e sistemas que funcionam perfeitamente em qualquer dispositivo.</div></div>
+  </div>
+
+  <div class="svc-panel" id="tab-ti">
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-tools"></i></div><div class="svc-item-title">Manutenção de Equipamentos</div><div class="svc-item-desc">Conserto, limpeza e upgrades de computadores, notebooks e servidores.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-desktop"></i></div><div class="svc-item-title">Suporte Remoto</div><div class="svc-item-desc">Atendimento remoto ágil para resolver problemas sem precisar sair de casa.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-network-wired"></i></div><div class="svc-item-title">Redes e Wi-Fi</div><div class="svc-item-desc">Configuração, expansão e otimização de redes corporativas e domésticas.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-server"></i></div><div class="svc-item-title">Configuração de Servidores</div><div class="svc-item-desc">Instalação e gestão de servidores físicos e em nuvem.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-shield-alt"></i></div><div class="svc-item-title">Segurança Digital</div><div class="svc-item-desc">Proteção de dados, antivírus corporativo, firewalls e backup seguro.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-sync-alt"></i></div><div class="svc-item-title">Backup e Recuperação</div><div class="svc-item-desc">Estratégias de backup e recuperação de dados para sua tranquilidade.</div></div>
+  </div>
+
+  <div class="svc-panel" id="tab-ai">
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-robot"></i></div><div class="svc-item-title">Automações com IA</div><div class="svc-item-desc">Fluxos automatizados usando Inteligência Artificial para reduzir trabalho manual.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-comment-dots"></i></div><div class="svc-item-title">Chatbots Inteligentes</div><div class="svc-item-desc">Atendimento automático 24h com IA treinada no contexto do seu negócio.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-chalkboard-teacher"></i></div><div class="svc-item-title">Treinamento de Equipes</div><div class="svc-item-desc">Imersões e treinamentos em IA para municípios, empresas e profissionais.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-briefcase"></i></div><div class="svc-item-title">IA para Empresas</div><div class="svc-item-desc">Implementação de soluções de IA customizadas para aumentar produtividade.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-tachometer-alt"></i></div><div class="svc-item-title">Produtividade com IA</div><div class="svc-item-desc">Ferramentas e fluxos para você e sua equipe produzirem mais em menos tempo.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-microscope"></i></div><div class="svc-item-title">Análise de Dados com IA</div><div class="svc-item-desc">Insights inteligentes a partir dos dados do seu negócio com modelos de IA.</div></div>
+  </div>
+
+  <div class="svc-panel" id="tab-osint">
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-eye"></i></div><div class="svc-item-title">Investigação OSINT</div><div class="svc-item-desc">Coleta e análise de informações públicas com metodologia profissional e ética.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-map-marker-alt"></i></div><div class="svc-item-title">Localização de Pessoas</div><div class="svc-item-desc">Localização de pessoas desaparecidas e análise de paradeiro com responsabilidade.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-file-alt"></i></div><div class="svc-item-title">Análise de Informações Públicas</div><div class="svc-item-desc">Pesquisa em fontes abertas, registros públicos e bases de dados legais.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-heart"></i></div><div class="svc-item-title">Apoio Familiar</div><div class="svc-item-desc">Suporte ético e humanizado para famílias em busca de entes desaparecidos.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-search"></i></div><div class="svc-item-title">Análise Digital</div><div class="svc-item-desc">Verificação de perfis, análise de pegadas digitais e presença online.</div></div>
+    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-user-secret"></i></div><div class="svc-item-title">Inteligência Competitiva</div><div class="svc-item-desc">Monitoramento de mercado e concorrência com dados públicos e legais.</div></div>
+  </div>
+
+  <div class="ethics-notice">
+    <i class="fas fa-balance-scale"></i>
+    <span><strong style="color:var(--white)">Compromisso Ético:</strong> Todos os procedimentos de investigação digital seguem rigorosamente os princípios éticos e legais vigentes no Brasil. Nenhuma atividade ilegal é realizada ou incentivada.</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AI SECTION -->
+<section id="ai-section">
+  <div class="ai-bg"></div>
+  <div class="ai-grid">
+    <div>
+      <div class="section-label">IA Aplicada</div>
+      <h2 class="section-title">Inteligência Artificial que <span class="accent">transforma negócios</span></h2>
+      <p style="color:var(--gray);font-size:0.95rem;line-height:1.8;margin-bottom:28px;">
+        Utilizamos as tecnologias de IA mais avançadas do mercado para criar soluções que realmente funcionam — não apenas conceitos, mas resultados tangíveis para sua empresa ou município.
+      </p>
+      <p style="color:var(--gray);font-size:0.95rem;line-height:1.8;margin-bottom:36px;">
+        Já realizamos imersões e treinamentos em IA para municípios da Bahia, capacitando equipes públicas e privadas para a era da automação inteligente.
+      </p>
+      <a href="https://wa.me/5575992387468" class="btn-primary" target="_blank">
+        <i class="fas fa-brain"></i> Quero IA na minha empresa
+      </a>
+    </div>
+    <div class="ai-cards fade-up">
+      <div class="ai-card">
+        <div class="ai-card-icon"><i class="fas fa-robot"></i></div>
+        <div class="ai-card-title">ChatBots GPT</div>
+        <div class="ai-card-desc">Atendimento automatizado com IA generativa treinada no seu negócio.</div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-icon"><i class="fas fa-flow-chart" style="font-family:sans-serif">⚡</div>
+        <div class="ai-card-title">Automações N8N</div>
+        <div class="ai-card-desc">Fluxos de trabalho automáticos que eliminam tarefas repetitivas.</div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-icon"><i class="fas fa-chalkboard"></i></div>
+        <div class="ai-card-title">Imersões IA</div>
+        <div class="ai-card-desc">Treinamentos presenciais e online para equipes e municípios.</div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-icon"><i class="fas fa-chart-line"></i></div>
+        <div class="ai-card-title">IA Analítica</div>
+        <div class="ai-card-desc">Análise preditiva e insights automatizados para decisões melhores.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-label">Educação Digital</div>
+  <h2 class="section-title">Aprenda com quem <span class="accent">faz na prática</span></h2>
+  <p class="section-sub">Aulas particulares e cursos moldados ao seu ritmo e objetivo.</p>
+
+  <div class="courses-grid">
+    <div class="course-card fade-up">
+      <div class="course-icon"><i class="fas fa-computer-mouse"></i></div>
+      <div class="course-title">Informática Básica</div>
+      <div class="course-desc">Do zero ao produtivo. Aprenda a usar o computador com segurança e confiança.</div>
+      <button class="course-btn" onclick="openModal('📚','Informática Básica','Aulas do zero: mouse, teclado, sistema operacional, arquivos, internet. Aprenda no seu ritmo com suporte total.')">
+        <i class="fab fa-whatsapp"></i> Inscrever-se
+      </button>
+    </div>
+    <div class="course-card fade-up">
+      <div class="course-icon"><i class="fas fa-brain"></i></div>
+      <div class="course-title">IA para Iniciantes</div>
+      <div class="course-desc">Descubra como a Inteligência Artificial pode turbinar sua produtividade e carreira.</div>
+      <button class="course-btn" onclick="openModal('🤖','IA para Iniciantes','Aprenda a usar ChatGPT, Gemini, Copilot e ferramentas de IA para trabalhar mais rápido e melhor. Sem precisar programar.')">
+        <i class="fab fa-whatsapp"></i> Inscrever-se
+      </button>
+    </div>
+    <div class="course-card fade-up">
+      <div class="course-icon"><i class="fas fa-file-excel"></i></div>
+      <div class="course-title">Word e Excel</div>
+      <div class="course-desc">Domínio total das ferramentas mais usadas no mercado de trabalho atual.</div>
+      <button class="course-btn" onclick="openModal('📊','Word e Excel','Do básico ao avançado: fórmulas, tabelas, formatação, gráficos, relatórios. Aulas práticas com projetos reais.')">
+        <i class="fab fa-whatsapp"></i> Inscrever-se
+      </button>
+    </div>
+    <div class="course-card fade-up">
+      <div class="course-icon"><i class="fas fa-shield-alt"></i></div>
+      <div class="course-title">Segurança Online</div>
+      <div class="course-desc">Proteja seus dados, senhas e privacidade no mundo digital com técnicas atualizadas.</div>
+      <button class="course-btn" onclick="openModal('🔒','Segurança Online','Como se proteger de golpes, phishing, hackers e vazamentos. Ferramentas e hábitos para navegar com segurança.')">
+        <i class="fab fa-whatsapp"></i> Inscrever-se
+      </button>
+    </div>
+    <div class="course-card fade-up">
+      <div class="course-icon"><i class="fas fa-globe"></i></div>
+      <div class="course-title">Internet e Redes Sociais</div>
+      <div class="course-desc">Use a internet a seu favor: pesquisa eficiente, redes sociais e presença digital.</div>
+      <button class="course-btn" onclick="openModal('🌐','Internet e Redes Sociais','Navegação segura, redes sociais para profissionais, pesquisa avançada e presença digital positiva.')">
+        <i class="fab fa-whatsapp"></i> Inscrever-se
+      </button>
+    </div>
+    <div class="course-card fade-up">
+      <div class="course-icon"><i class="fas fa-tachometer-alt"></i></div>
+      <div class="course-title">Produtividade Digital</div>
+      <div class="course-desc">Ferramentas, hábitos e técnicas para produzir mais em menos tempo com tecnologia.</div>
+      <button class="course-btn" onclick="openModal('⚡','Produtividade Digital','Google Drive, Notion, automações simples, organização digital e ferramentas de IA para produtividade diária.')">
+        <i class="fab fa-whatsapp"></i> Inscrever-se
+      </button>
+    </div>
+    <div class="course-card fade-up">
+      <div class="course-icon"><i class="fas fa-user-graduate"></i></div>
+      <div class="course-title">Aulas Particulares</div>
+      <div class="course-desc">Aulas personalizadas no seu ritmo, no seu tema, na sua disponibilidade.</div>
+      <button class="course-btn" onclick="openModal('🎓','Aulas Particulares','Escolha o tema, o horário e o formato. Presencial em Bahia ou online para todo o Brasil. 100% adaptado a você.')">
+        <i class="fab fa-whatsapp"></i> Inscrever-se
+      </button>
+    </div>
+    <div class="course-card fade-up">
+      <div class="course-icon"><i class="fas fa-city"></i></div>
+      <div class="course-title">IA para Municípios</div>
+      <div class="course-desc">Imersões especiais em IA para gestores públicos e equipes municipais da Bahia.</div>
+      <button class="course-btn" onclick="openModal('🏛️','IA para Municípios','Treinamentos presenciais em Inteligência Artificial para servidores e gestores públicos. Transforme a gestão municipal com tecnologia.')">
+        <i class="fab fa-whatsapp"></i> Solicitar
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Depoimentos</div>
+  <h2 class="section-title">O que dizem os <span class="accent">clientes</span></h2>
+  <p class="section-sub">Resultados reais de pessoas e empresas que confiaram na nossa tecnologia.</p>
+
+  <div class="testi-grid">
+    <div class="testi-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <div class="testi-text">O Diogo transformou completamente nossa clínica. O sistema que ele desenvolveu reduziu o tempo de atendimento em 40%. Profissionalismo impecável e suporte sempre disponível.</div>
+      <div class="testi-author">
+        <div class="testi-avatar">DS</div>
+        <div>
+          <div class="testi-name">Dra. Silvana</div>
+          <div class="testi-role">// Clínica Médica · Bahia</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <div class="testi-text">A imersão em IA que o Diogo realizou para nossa equipe municipal foi reveladora. Hoje usamos inteligência artificial no dia a dia da gestão pública com muito mais eficiência.</div>
+      <div class="testi-author">
+        <div class="testi-avatar">MR</div>
+        <div>
+          <div class="testi-name">Marcos Rodrigues</div>
+          <div class="testi-role">// Secretário Municipal · Bahia</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <div class="testi-text">Precisava localizar um familiar há anos desaparecido. Com o trabalho de investigação digital do Diogo, encontramos informações valiosas em poucos dias. Muito grato pela humanidade e profissionalismo.</div>
+      <div class="testi-author">
+        <div class="testi-avatar">CL</div>
+        <div>
+          <div class="testi-name">Carlos Lima</div>
+          <div class="testi-role">// Cliente Particular</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <div class="testi-text">O site que ele desenvolveu para nossa empresa aumentou em 3x os contatos mensais. Design moderno, carregamento rápido e resultado real. Super recomendo!</div>
+      <div class="testi-author">
+        <div class="testi-avatar">AP</div>
+        <div>
+          <div class="testi-name">Ana Paula</div>
+          <div class="testi-role">// Empresária · Feira de Santana</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <div class="testi-text">As aulas de informática do Diogo me deram confiança pra usar o computador no trabalho. Aprendi Word, Excel e internet em poucas semanas. Didática perfeita para iniciantes!</div>
+      <div class="testi-author">
+        <div class="testi-avatar">RM</div>
+        <div>
+          <div class="testi-name">Rosa Maria</div>
+          <div class="testi-role">// Aluna Particular · 58 anos</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <div class="testi-text">Nossa infraestrutura de rede estava caótica. O Diogo reorganizou tudo, implementou segurança e agora não temos mais quedas. Trabalho excepcional e entrega no prazo.</div>
+      <div class="testi-author">
+        <div class="testi-avatar">JF</div>
+        <div>
+          <div class="testi-name">João Ferreira</div>
+          <div class="testi-role">// Diretor de TI · Hospital</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Entre em Contato</div>
+  <h2 class="section-title">Vamos trabalhar <span class="accent">juntos?</span></h2>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p style="color:var(--gray);font-size:1rem;line-height:1.8;margin-bottom:10px;">
+        Pronto para transformar sua empresa ou resolver seu desafio tecnológico? Entre em contato agora mesmo. Atendemos em toda a Bahia e de forma remota para todo o Brasil.
+      </p>
+      <div class="contact-links">
+        <a href="https://wa.me/5575992387468" class="contact-link" target="_blank">
+          <div class="contact-link-icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="contact-link-text">
+            <div class="contact-link-label">// WhatsApp</div>
+            <div class="contact-link-val">(71) 99999-9999</div>
+          </div>
+          <i class="fas fa-arrow-right" style="margin-left:auto;color:var(--gray);"></i>
+        </a>
+        <a href="https://instagram.com/codingtech_tih" class="contact-link" target="_blank">
+          <div class="contact-link-icon"><i class="fab fa-instagram"></i></div>
+          <div class="contact-link-text">
+            <div class="contact-link-label">// Instagram</div>
+            <div class="contact-link-val">@codeintech</div>
+          </div>
+          <i class="fas fa-arrow-right" style="margin-left:auto;color:var(--gray);"></i>
+        </a>
+        <a href="mailto:contato@codeintech.com.br" class="contact-link">
+          <div class="contact-link-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-link-text">
+            <div class="contact-link-label">// E-mail</div>
+            <div class="contact-link-val">contato@codeintech.com.br</div>
+          </div>
+          <i class="fas fa-arrow-right" style="margin-left:auto;color:var(--gray);"></i>
+        </a>
+        <div class="contact-link" style="cursor:default;">
+          <div class="contact-link-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-link-text">
+            <div class="contact-link-label">// Localização</div>
+            <div class="contact-link-val">Bahia, Brasil — Atendimento remoto nacional</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form fade-up">
+      <div class="form-group">
+        <label class="form-label">// Seu Nome</label>
+        <input type="text" class="form-input" placeholder="Como posso te chamar?">
+      </div>
+      <div class="form-group">
+        <label class="form-label">// WhatsApp / E-mail</label>
+        <input type="text" class="form-input" placeholder="Seu contato para retorno">
+      </div>
+      <div class="form-group">
+        <label class="form-label">// Serviço de Interesse</label>
+        <input type="text" class="form-input" placeholder="Ex: Desenvolvimento de sistema, IA, Investigação...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">// Mensagem</label>
+        <textarea class="form-textarea" placeholder="Descreva brevemente o que você precisa..."></textarea>
+      </div>
+      <a href="https://wa.me/5575992387468" class="btn-primary" target="_blank" style="width:100%;justify-content:center;">
+        <i class="fab fa-whatsapp"></i> Enviar via WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#hero" class="logo">
+        <div class="logo-icon">C</div>
+        CodingTech
+      </a>
+      <p class="footer-desc">
+        Tecnologia, Inteligência Artificial e Investigação Digital aplicadas para transformar empresas e vidas. Bahia, Brasil.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#services-detail">Desenvolvimento Web</a></li>
+        <li><a href="#services-detail">Sistemas</a></li>
+        <li><a href="#services-detail">Inteligência Artificial</a></li>
+        <li><a href="#services-detail">Investigação Digital</a></li>
+        <li><a href="#services-detail">Suporte TI</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Cursos</h4>
+      <ul>
+        <li><a href="#courses">Informática Básica</a></li>
+        <li><a href="#courses">IA para Iniciantes</a></li>
+        <li><a href="#courses">Word e Excel</a></li>
+        <li><a href="#courses">Segurança Online</a></li>
+        <li><a href="#courses">Aulas Particulares</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="https://wa.me/5575992387468" target="_blank">WhatsApp</a></li>
+        <li><a href="https://instagram.com/codingtech_tih" target="_blank">Instagram</a></li>
+        <li><a href="mailto:contato@codeintech.com.br">E-mail</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#testimonials">Depoimentos</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">
+      © 2025 CodingTech · Diogo Souza · Todos os direitos reservados
+    </div>
+    <div class="footer-social">
+      <a href="https://wa.me/5575992387468" class="social-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://instagram.com/codingtech_tih" class="social-btn" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="mailto:contato@codeintech.com.br" class="social-btn"><i class="fas fa-envelope"></i></a>
+      <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx-6+'px'; cursor.style.top=my-6+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.left=rx-20+'px'; ring.style.top=ry-20+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.service-card,.course-card,.portfolio-item,.testi-card,.contact-link').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform='scale(2)';
+    ring.style.transform='scale(1.5)';
+    ring.style.borderColor='rgba(0,212,255,0.8)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform='scale(1)';
+    ring.style.transform='scale(1)';
+    ring.style.borderColor='rgba(0,212,255,0.5)';
+  });
+});
+
+// PARTICLES
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let W,H,pts=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',()=>{resize();initPts();});
+function initPts(){
+  pts=[];
+  const n=Math.floor(W*H/14000);
+  for(let i=0;i<n;i++) pts.push({
+    x:Math.random()*W,y:Math.random()*H,
+    vx:(Math.random()-.5)*0.3,vy:(Math.random()-.5)*0.3,
+    r:Math.random()*1.5+0.5,
+    op:Math.random()*0.5+0.1
+  });
+}
+initPts();
+function drawPts(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(0,212,255,${p.op})`;ctx.fill();
+  });
+  pts.forEach((a,i)=>{
+    pts.slice(i+1).forEach(b=>{
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<120){
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle=`rgba(0,212,255,${0.06*(1-d/120)})`;
+        ctx.lineWidth=0.5;ctx.stroke();
+      }
+    });
+  });
+  requestAnimationFrame(drawPts);
+}
+drawPts();
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  const n=document.getElementById('navbar');
+  n.classList.toggle('scrolled',window.scrollY>50);
+});
+
+// MOBILE MENU
+function openMobileMenu(){document.getElementById('mobileMenu').classList.add('open');}
+function closeMobileMenu(){document.getElementById('mobileMenu').classList.remove('open');}
+
+// SERVICE TABS
+function showTab(id){
+  document.querySelectorAll('.svc-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.svc-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// PORTFOLIO FILTER
+function filterPortfolio(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.portfolio-item').forEach(item=>{
+    const show=cat==='all'||item.dataset.cat===cat;
+    item.style.display=show?'block':'none';
+    if(show){item.style.opacity='0';item.style.transform='scale(0.9)';
+      setTimeout(()=>{item.style.transition='all 0.4s';item.style.opacity='1';item.style.transform='scale(1)';},50);}
+  });
+}
+
+// MODAL
+function openModal(icon,title,desc){
+  document.getElementById('modalIcon').textContent=icon;
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalDesc').textContent=desc;
+  document.getElementById('modal').classList.add('active');
+}
+function closeModal(){document.getElementById('modal').classList.remove('active');}
+document.getElementById('modal').addEventListener('click',function(e){
+  if(e.target===this)closeModal();
+});
+
+// SCROLL ANIMATIONS
+const fadeEls=document.querySelectorAll('.fade-up');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*80);
+    }
+  });
+},{threshold:0.1});
+fadeEls.forEach(el=>obs.observe(el));
+
+// COUNTER ANIMATION
+function animCounter(el,target,suffix){
+  let cur=0;const dur=2000;const step=dur/60;
+  const inc=target/60;
+  const timer=setInterval(()=>{
+    cur+=inc;if(cur>=target){cur=target;clearInterval(timer);}
+    el.textContent=Math.floor(cur)+(suffix||'+');
+  },step);
+}
+const numObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const t=parseInt(el.dataset.target);
+      const suf=el.textContent.includes('%')?'%':'+';
+      animCounter(el,t,suf);
+      numObs.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('.num-val[data-target]').forEach(el=>numObs.observe(el));
+
+// SKILL BARS
+const skillObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-fill').forEach(bar=>{
+        bar.style.width=bar.style.getPropertyValue('--w')||bar.parentElement.previousElementSibling.querySelector('span:last-child').textContent;
+      });
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.skills-wrap').forEach(el=>skillObs.observe(el));
+
+// SMOOTH SERVICE CARD ONCLICK
+document.querySelectorAll('.service-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    document.getElementById('services-detail').scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
