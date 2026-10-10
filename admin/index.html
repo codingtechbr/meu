@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel — CodingTech</title>
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--black:#0A0A0A;--white:#FAFAFA;--gray:#8A8A8A;--line:rgba(10,10,10,.14);--soft:#F0F0EE;--danger:#B00020}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inter Tight",system-ui,sans-serif;background:var(--white);color:var(--black);line-height:1.5;font-size:16px;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  [hidden]{display:none!important}
+  .mono{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(250,250,250,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:10}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:16px}
+  .brand{font-weight:800;letter-spacing:.14em;font-size:14px;display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand i{width:9px;height:9px;background:currentColor;border-radius:50%}
+  .brand small{font-family:"IBM Plex Mono",monospace;font-weight:400;letter-spacing:.04em;color:var(--gray)}
+  .who{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--gray)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:999px;border:1px solid var(--black);background:none;font-weight:600;font-size:15px;color:var(--black);transition:background .2s,color .2s}
+  .btn:hover{background:var(--black);color:var(--white)}
+  .btn.solid{background:var(--black);color:var(--white)}
+  .btn.solid:hover{background:#333}
+  .btn.sm{padding:8px 14px;font-size:13px}
+  .btn:disabled{opacity:.5;cursor:wait}
+  .link{background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:inherit;font-size:14px}
+
+  /* Login */
+  .center{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:40px 16px}
+  .card{width:100%;max-width:420px}
+  .card h1{font-size:clamp(40px,8vw,56px);letter-spacing:-.05em;line-height:.95;margin:12px 0 32px}
+  .setup{max-width:640px}
+  .setup ol{margin:20px 0 0 20px;display:grid;gap:10px}
+  .setup code{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--soft);padding:2px 6px}
+
+  label.f{display:block;margin-bottom:22px}
+  label.f > span{display:flex;justify-content:space-between;color:var(--gray);margin-bottom:6px}
+  input[type=text],input[type=url],input[type=email],input[type=password],textarea{width:100%;font:inherit;font-size:17px;color:var(--black);background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;outline:none;transition:border-color .2s}
+  input:focus,textarea:focus{border-color:var(--black)}
+  textarea{min-height:110px;resize:vertical}
+  .msg{font-size:14px;margin-top:14px;min-height:20px}
+  .msg.err{color:var(--danger)}
+
+  /* Editor */
+  main.app{padding-top:40px;padding-bottom:120px}
+  .app-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+  .app-head h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.05em;line-height:.95}
+  .editor{display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:start;padding-bottom:56px;border-bottom:1px solid var(--black)}
+  .preview{position:sticky;top:96px}
+  .drop{border:1px dashed rgba(10,10,10,.35);border-radius:8px;padding:22px;text-align:center;color:var(--gray);cursor:pointer;transition:background .2s,border-color .2s;background:#fff}
+  .drop:hover,.drop.over{background:var(--soft);border-color:var(--black);color:var(--black)}
+  .drop strong{color:var(--black)}
+  .or{display:flex;align-items:center;gap:12px;color:var(--gray);margin:12px 0}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .switch{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;margin-bottom:28px}
+  .switch input{appearance:none;width:44px;height:24px;border-radius:999px;background:#ccc;position:relative;cursor:pointer;transition:background .2s}
+  .switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+  .switch input:checked{background:var(--black)}
+  .switch input:checked::after{transform:translateX(20px)}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+  /* Cartão de prévia — igual ao do site */
+  .pf-img{aspect-ratio:16/10;background:#EAEAE7;overflow:hidden;position:relative}
+  .pf-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s}
+  .pf-img:hover img{filter:none}
+  .pf-img .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:72px;font-weight:800;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(10,10,10,.25)}
+  .pf-meta{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-top:16px;border-top:1px solid var(--black);margin-top:16px}
+  .pf-meta h3{font-size:24px;letter-spacing:-.03em;line-height:1.1;word-break:break-word}
+  .pf-meta .mono{color:var(--gray);white-space:nowrap}
+  .pv-desc{color:#555;margin-top:8px;word-break:break-word}
+  .pv-link{display:inline-block;margin-top:12px;font-weight:600;font-size:14px;word-break:break-all}
+  .pv-note{margin-top:20px;color:var(--gray);font-size:13px}
+
+  /* Lista */
+  .list-head{display:flex;justify-content:space-between;align-items:baseline;margin:56px 0 20px}
+  .list-head h2{font-size:32px;letter-spacing:-.04em}
+  .items{list-style:none;border-top:1px solid var(--black)}
+  .item{display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+  .item .thumb{aspect-ratio:16/10;background:#EAEAE7;overflow:hidden}
+  .item .thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+  .item h3{font-size:19px;letter-spacing:-.02em}
+  .item .sub{color:var(--gray);font-size:14px;margin-top:2px}
+  .badge{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border:1px solid currentColor;border-radius:999px;margin-left:8px;vertical-align:middle}
+  .badge.off{color:var(--gray)}
+  .item .ctrls{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;transition:border-color .2s}
+  .icon-btn:hover:not(:disabled){border-color:var(--black)}
+  .icon-btn:disabled{opacity:.3;cursor:default}
+  .danger:hover{background:var(--danger)!important;border-color:var(--danger)!important;color:#fff!important}
+  .empty{padding:48px 0;color:var(--gray);text-align:center}
+  .item.editing{background:var(--soft)}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--black);color:var(--white);padding:14px 22px;border-radius:999px;font-weight:500;font-size:15px;transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:50;max-width:calc(100vw - 32px)}
+  .toast.show{transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    .editor{grid-template-columns:1fr}
+    .preview{position:static;order:-1}
+  }
+  @media (max-width:600px){
+    .item{grid-template-columns:88px 1fr}
+    .item .ctrls{grid-column:1 / -1;justify-content:flex-start}
+    .who span{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../"><i></i>CODINGTECH <small>/ painel</small></a>
+    <div class="who" id="who" hidden><span id="whoEmail"></span><button class="btn sm" id="logout">Sair</button></div>
+  </div>
+</header>
+
+<!-- Firebase ainda não configurado -->
+<section class="center" id="vSetup" hidden>
+  <div class="setup">
+    <span class="mono">Configuração pendente</span>
+    <h1 style="font-size:clamp(34px,6vw,52px);letter-spacing:-.05em;line-height:1;margin:12px 0 8px">Falta conectar o <span class="serif">Firebase</span>.</h1>
+    <p>Abra o arquivo <code>firebase-config.js</code> (na raiz do site) e cole a configuração do seu projeto Firebase no lugar de <code>COLE_AQUI</code>. O passo a passo está no arquivo <code>COMO-USAR.md</code>.</p>
+  </div>
+</section>
+
+<!-- Login -->
+<section class="center" id="vLogin" hidden>
+  <form class="card" id="loginForm">
+    <span class="mono">Acesso restrito</span>
+    <h1>Entrar no <span class="serif">painel</span>.</h1>
+    <label class="f"><span class="mono">E-mail</span><input type="email" id="lEmail" required autocomplete="username" value="codingtechbr@gmail.com"></label>
+    <label class="f"><span class="mono">Senha</span><input type="password" id="lPass" required autocomplete="current-password"></label>
+    <div class="actions">
+      <button class="btn solid" type="submit" id="lBtn">Entrar</button>
+      <button class="link" type="button" id="forgot">Esqueci a senha</button>
+    </div>
+    <p class="msg" id="lMsg"></p>
+  </form>
+</section>
+
+<!-- Painel -->
+<main class="app wrap" id="vApp" hidden>
+  <div class="app-head">
+    <div>
+      <span class="mono">Portfólio</span>
+      <h1 id="formTitle">Novo <span class="serif">projeto</span>.</h1>
+    </div>
+    <a class="btn sm" href="../#portfolio" target="_blank" rel="noopener">Ver no site ↗</a>
+  </div>
+
+  <div class="editor">
+    <form id="itemForm" novalidate>
+      <label class="f"><span class="mono">Título <em style="font-style:normal">obrigatório</em></span><input type="text" id="fTitulo" maxlength="80" placeholder="Ex.: Sistema de agendamento — Clínica São Lucas" required></label>
+      <label class="f"><span class="mono">Categoria</span><input type="text" id="fCategoria" maxlength="40" list="cats" placeholder="Ex.: Sistema, Site, IA…"></label>
+      <datalist id="cats"><option>Site</option><option>Sistema</option><option>Dashboard</option><option>Inteligência Artificial</option><option>Automação</option><option>Infraestrutura</option><option>Treinamento</option></datalist>
+      <label class="f"><span class="mono">O que é <em style="font-style:normal" id="descCount">0/300</em></span><textarea id="fDescricao" maxlength="300" placeholder="Em uma ou duas frases: o que foi feito e para quem."></textarea></label>
+      <label class="f"><span class="mono">Link do projeto</span><input type="url" id="fLink" placeholder="https://…"></label>
+
+      <div class="f" style="margin-bottom:22px">
+        <span class="mono" style="display:block;color:var(--gray);margin-bottom:6px">Imagem</span>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Enviar imagem">
+          <strong>Clique ou arraste uma imagem</strong><br><span style="font-size:14px">JPG, PNG ou WebP — ela é otimizada automaticamente</span>
+        </div>
+        <input type="file" id="fFile" accept="image/*" hidden>
+        <div class="or mono">ou</div>
+        <input type="url" id="fImgUrl" placeholder="Cole o link de uma imagem (https://…)">
+        <button type="button" class="link" id="clearImg" style="margin-top:10px" hidden>Remover imagem</button>
+      </div>
+
+      <label class="switch"><input type="checkbox" id="fPub" checked> <span>Publicado no site</span></label>
+
+      <div class="actions">
+        <button class="btn solid" type="submit" id="saveBtn">Publicar projeto</button>
+        <button class="btn" type="button" id="cancelEdit" hidden>Cancelar edição</button>
+      </div>
+      <p class="msg" id="fMsg"></p>
+    </form>
+
+    <aside class="preview">
+      <span class="mono" style="color:var(--gray)">Prévia no site</span>
+      <div style="margin-top:12px">
+        <div class="pf-img" id="pvImg"><span class="ph">CT</span></div>
+        <div class="pf-meta"><h3 id="pvTitle">Título do projeto</h3><span class="mono" id="pvCat"></span></div>
+        <p class="pv-desc" id="pvDesc"></p>
+        <a class="pv-link" id="pvLink" target="_blank" rel="noopener" hidden>Ver projeto ↗</a>
+      </div>
+      <p class="pv-note">No site, a imagem aparece em preto e branco e ganha cor quando o visitante passa o mouse.</p>
+    </aside>
+  </div>
+
+  <div class="list-head">
+    <h2>Projetos cadastrados</h2>
+    <span class="mono" id="count" style="color:var(--gray)"></span>
+  </div>
+  <ul class="items" id="items"><li class="empty">Carregando…</li></ul>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { firebaseConfig, isConfigured } from '../firebase-config.js';
+  const $ = id => document.getElementById(id);
+  const show = v => ['vSetup', 'vLogin', 'vApp'].forEach(id => $(id).hidden = id !== v);
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const isHttp = u => /^https?:\/\/\S+$/i.test(u || '');
+  let toastT;
+  const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2800); };
+
+  if (!isConfigured) { show('vSetup'); throw new Error('Firebase não configurado'); }
+
+  const V = '10.14.1';
+  const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+  const { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, writeBatch } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const col = collection(db, 'portfolio');
+
+  // ---------- Login ----------
+  const authErr = code => ({
+    'auth/invalid-credential': 'E-mail ou senha incorretos.',
+    'auth/wrong-password': 'E-mail ou senha incorretos.',
+    'auth/user-not-found': 'E-mail ou senha incorretos.',
+    'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns minutos.',
+    'auth/network-request-failed': 'Sem conexão com a internet.',
+    'auth/invalid-email': 'E-mail inválido.'
+  }[code] || 'Não foi possível entrar. Tente novamente.');
+
+  $('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    $('lBtn').disabled = true; $('lMsg').className = 'msg'; $('lMsg').textContent = '';
+    try { await signInWithEmailAndPassword(auth, $('lEmail').value.trim(), $('lPass').value); }
+    catch (err) { $('lMsg').className = 'msg err'; $('lMsg').textContent = authErr(err.code); }
+    finally { $('lBtn').disabled = false; }
+  });
+  $('forgot').addEventListener('click', async () => {
+    const email = $('lEmail').value.trim();
+    if (!email) { $('lMsg').className = 'msg err'; $('lMsg').textContent = 'Digite seu e-mail primeiro.'; return; }
+    try { await sendPasswordResetEmail(auth, email); $('lMsg').className = 'msg'; $('lMsg').textContent = 'Enviamos um link para redefinir a senha no seu e-mail.'; }
+    catch (err) { $('lMsg').className = 'msg err'; $('lMsg').textContent = authErr(err.code); }
+  });
+  $('logout').addEventListener('click', () => signOut(auth));
+
+  onAuthStateChanged(auth, user => {
+    $('who').hidden = !user;
+    if (user) { $('whoEmail').textContent = user.email; show('vApp'); load(); }
+    else { $('lPass').value = ''; show('vLogin'); }
+  });
+
+  // ---------- Imagem ----------
+  let imageData = '';   // data URL otimizada ou link externo
+  const MAX_BYTES = 650 * 1024; // limite seguro para um documento do Firestore (máx. 1 MB)
+
+  async function compress(file) {
+    const bmp = await createImageBitmap(file).catch(() => null);
+    if (!bmp) throw new Error('Arquivo de imagem inválido.');
+    let width = Math.min(1600, bmp.width);
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const height = Math.round(bmp.height * width / bmp.width);
+      const c = document.createElement('canvas'); c.width = width; c.height = height;
+      c.getContext('2d').drawImage(bmp, 0, 0, width, height);
+      for (const q of [0.82, 0.72, 0.6]) {
+        let url = c.toDataURL('image/webp', q);
+        if (!url.startsWith('data:image/webp')) url = c.toDataURL('image/jpeg', q); // Safari antigo
+        if (url.length * 0.75 <= MAX_BYTES) return url;
+      }
+      width = Math.round(width * 0.8);
+    }
+    throw new Error('Imagem muito pesada. Tente outra.');
+  }
+
+  async function useFile(file) {
+    if (!file || !file.type.startsWith('image/')) { toast('Escolha um arquivo de imagem.'); return; }
+    $('drop').innerHTML = '<strong>Otimizando imagem…</strong>';
+    try { imageData = await compress(file); $('fImgUrl').value = ''; toast('Imagem pronta.'); }
+    catch (err) { toast(err.message); }
+    resetDrop(); preview();
+  }
+  const resetDrop = () => $('drop').innerHTML = imageData && imageData.startsWith('data:')
+    ? '<strong>Imagem carregada ✓</strong><br><span style="font-size:14px">Clique para trocar</span>'
+    : '<strong>Clique ou arraste uma imagem</strong><br><span style="font-size:14px">JPG, PNG ou WebP — ela é otimizada automaticamente</span>';
+
+  $('drop').addEventListener('click', () => $('fFile').click());
+  $('drop').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('fFile').click(); } });
+  $('fFile').addEventListener('change', e => { useFile(e.target.files[0]); e.target.value = ''; });
+  ['dragenter', 'dragover'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+  $('drop').addEventListener('drop', e => useFile(e.dataTransfer.files[0]));
+  // Colar imagem direto (Ctrl/Cmd + V)
+  document.addEventListener('paste', e => {
+    if ($('vApp').hidden) return;
+    const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/'));
+    if (f) { e.preventDefault(); useFile(f); }
+  });
+  $('fImgUrl').addEventListener('input', () => { const u = $('fImgUrl').value.trim(); imageData = isHttp(u) ? u : (u ? '' : imageData.startsWith('data:') ? imageData : ''); resetDrop(); preview(); });
+  $('clearImg').addEventListener('click', () => { imageData = ''; $('fImgUrl').value = ''; resetDrop(); preview(); });
+
+  // ---------- Prévia ----------
+  function preview() {
+    const t = $('fTitulo').value.trim(), link = $('fLink').value.trim();
+    $('pvTitle').textContent = t || 'Título do projeto';
+    $('pvCat').textContent = $('fCategoria').value.trim();
+    $('pvDesc').textContent = $('fDescricao').value.trim();
+    $('descCount').textContent = `${$('fDescricao').value.length}/300`;
+    $('pvLink').hidden = !isHttp(link); if (isHttp(link)) $('pvLink').href = link;
+    $('pvImg').innerHTML = imageData ? `<img src="${esc(imageData)}" alt="">` : `<span class="ph">${esc((t || 'CT').slice(0, 2))}</span>`;
+    $('clearImg').hidden = !imageData;
+  }
+  ['fTitulo', 'fCategoria', 'fDescricao', 'fLink'].forEach(id => $(id).addEventListener('input', preview));
+
+  // ---------- Dados ----------
+  let items = [];
+  let editingId = null;
+
+  async function load() {
+    try {
+      const snap = await getDocs(col);
+      items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0) || (b.criadoEm?.seconds ?? 0) - (a.criadoEm?.seconds ?? 0));
+      render();
+    } catch (err) {
+      console.error(err);
+      $('items').innerHTML = `<li class="empty">Não foi possível carregar. ${err.code === 'permission-denied' ? 'Confira as regras do Firestore (firestore.rules).' : ''}</li>`;
+    }
+  }
+
+  function render() {
+    $('count').textContent = items.length ? `${items.length} ${items.length === 1 ? 'projeto' : 'projetos'}` : '';
+    if (!items.length) { $('items').innerHTML = '<li class="empty">Nenhum projeto ainda. Cadastre o primeiro acima.</li>'; return; }
+    $('items').innerHTML = items.map((it, i) => `
+      <li class="item${it.id === editingId ? ' editing' : ''}" data-id="${it.id}">
+        <div class="thumb">${it.imagem ? `<img src="${esc(it.imagem)}" alt="" loading="lazy">` : ''}</div>
+        <div>
+          <h3>${esc(it.titulo)}${it.publicado ? '' : '<span class="badge off">Oculto</span>'}</h3>
+          <p class="sub">${esc(it.categoria || 'Sem categoria')}${it.link ? ' · ' + esc(it.link.replace(/^https?:\/\//, '').slice(0, 40)) : ''}</p>
+        </div>
+        <div class="ctrls">
+          <button class="icon-btn" data-act="up" title="Subir" ${i === 0 ? 'disabled' : ''}>↑</button>
+          <button class="icon-btn" data-act="down" title="Descer" ${i === items.length - 1 ? 'disabled' : ''}>↓</button>
+          <button class="btn sm" data-act="edit">Editar</button>
+          <button class="btn sm" data-act="toggle">${it.publicado ? 'Ocultar' : 'Publicar'}</button>
+          <button class="btn sm danger" data-act="del">Excluir</button>
+        </div>
+      </li>`).join('');
+  }
+
+  $('items').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const id = b.closest('.item').dataset.id, i = items.findIndex(x => x.id === id), it = items[i];
+    try {
+      if (b.dataset.act === 'edit') return startEdit(it);
+      if (b.dataset.act === 'toggle') { await updateDoc(doc(db, 'portfolio', id), { publicado: !it.publicado }); toast(it.publicado ? 'Projeto ocultado do site.' : 'Projeto publicado.'); }
+      if (b.dataset.act === 'del') {
+        if (!confirm(`Excluir "${it.titulo}"? Essa ação não pode ser desfeita.`)) return;
+        await deleteDoc(doc(db, 'portfolio', id)); if (editingId === id) resetForm(); toast('Projeto excluído.');
+      }
+      if (b.dataset.act === 'up' || b.dataset.act === 'down') {
+        const j = b.dataset.act === 'up' ? i - 1 : i + 1;
+        [items[i], items[j]] = [items[j], items[i]];
+        const batch = writeBatch(db);
+        items.forEach((x, k) => batch.update(doc(db, 'portfolio', x.id), { ordem: k }));
+        await batch.commit();
+      }
+      await load();
+    } catch (err) { console.error(err); toast('Erro: ' + (err.code === 'permission-denied' ? 'sem permissão.' : 'tente novamente.')); }
+  });
+
+  function startEdit(it) {
+    editingId = it.id;
+    $('fTitulo').value = it.titulo || ''; $('fCategoria').value = it.categoria || '';
+    $('fDescricao').value = it.descricao || ''; $('fLink').value = it.link || '';
+    imageData = it.imagem || ''; $('fImgUrl').value = isHttp(imageData) ? imageData : '';
+    $('fPub').checked = !!it.publicado;
+    $('formTitle').innerHTML = 'Editar <span class="serif">projeto</span>.';
+    $('saveBtn').textContent = 'Salvar alterações'; $('cancelEdit').hidden = false;
+    resetDrop(); preview(); render();
+    scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetForm() {
+    editingId = null; $('itemForm').reset(); $('fPub').checked = true; imageData = '';
+    $('formTitle').innerHTML = 'Novo <span class="serif">projeto</span>.';
+    $('saveBtn').textContent = 'Publicar projeto'; $('cancelEdit').hidden = true; $('fMsg').textContent = '';
+    resetDrop(); preview(); render();
+  }
+  $('cancelEdit').addEventListener('click', resetForm);
+
+  $('itemForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const titulo = $('fTitulo').value.trim(), link = $('fLink').value.trim(), imgUrl = $('fImgUrl').value.trim();
+    const fail = m => { $('fMsg').className = 'msg err'; $('fMsg').textContent = m; };
+    if (!titulo) return fail('Dê um título ao projeto.');
+    if (link && !isHttp(link)) return fail('O link precisa começar com https://');
+    if (imgUrl && !isHttp(imgUrl)) return fail('O link da imagem precisa começar com https://');
+    $('fMsg').textContent = '';
+    const data = {
+      titulo,
+      categoria: $('fCategoria').value.trim(),
+      descricao: $('fDescricao').value.trim(),
+      link,
+      imagem: imageData,
+      publicado: $('fPub').checked,
+      atualizadoEm: serverTimestamp()
+    };
+    $('saveBtn').disabled = true;
+    try {
+      if (editingId) { await updateDoc(doc(db, 'portfolio', editingId), data); toast('Alterações salvas.'); }
+      else {
+        const minOrdem = items.reduce((m, x) => Math.min(m, x.ordem ?? 0), 0);
+        await addDoc(col, { ...data, ordem: minOrdem - 1, criadoEm: serverTimestamp() });
+        toast(data.publicado ? 'Projeto publicado no site!' : 'Projeto salvo como oculto.');
+      }
+      resetForm(); await load();
+    } catch (err) {
+      console.error(err);
+      fail(err.code === 'permission-denied' ? 'Sem permissão. Confira se entrou com codingtechbr@gmail.com e se as regras do Firestore foram publicadas.' : 'Não foi possível salvar. Tente novamente.');
+    } finally { $('saveBtn').disabled = false; }
+  });
+
+  preview();
+</script>
+</body>
+</html>

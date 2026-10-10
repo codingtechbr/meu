@@ -1,2088 +1,624 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diogo Souza | CodingTech — Tecnologia, IA e Investigação Digital</title>
-<meta name="description" content="Especialista em Tecnologia, Inteligência Artificial e Investigação Digital. Desenvolvimento de sistemas, suporte em TI, automações e soluções digitais modernas.">
-<meta name="keywords" content="tecnologia, inteligência artificial, investigação digital, desenvolvimento de sistemas, suporte TI, Bahia">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodingTech — Diogo Souza</title>
+<meta name="description" content="CodingTech, por Diogo Souza: desenvolvimento de sistemas, inteligência artificial aplicada, suporte em TI e inteligência digital para empresas, clínicas e municípios. Antas-BA, atendimento em todo o Brasil.">
+<meta property="og:title" content="CodingTech — Diogo Souza">
+<meta property="og:description" content="Sistemas, IA aplicada, suporte em TI e inteligência digital. Antas-BA, atendimento em todo o Brasil.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --neon: #00d4ff;
-  --neon2: #0099cc;
-  --neon-glow: rgba(0,212,255,0.4);
-  --bg: #050709;
-  --bg2: #080c10;
-  --bg3: #0d1117;
-  --glass: rgba(0,212,255,0.04);
-  --glass-border: rgba(0,212,255,0.15);
-  --white: #f0f4f8;
-  --gray: #8899aa;
-  --dark-gray: #1a2230;
-  --font-display: 'Orbitron', sans-serif;
-  --font-body: 'Rajdhani', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-}
+  :root{
+    --black:#0A0A0A;
+    --white:#FAFAFA;
+    --gray:#8A8A8A;
+    --line:rgba(10,10,10,.14);
+    --line-inv:rgba(250,250,250,.16);
+    --max:1320px;
+    --pad:clamp(16px,4vw,48px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter Tight",system-ui,sans-serif;background:var(--white);color:var(--black);line-height:1.5;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--black);color:var(--white)}
+  a{color:inherit;text-decoration:none}
+  svg{display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .mono{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
 
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  /* ===== Header ===== */
+  header{position:fixed;top:0;left:0;right:0;z-index:60;color:var(--black);background:rgba(250,250,250,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:background .4s,color .4s,border-color .4s}
+  header.scrolled{border-bottom-color:var(--line)}
+  header.dark{color:var(--white);background:rgba(10,10,10,.86);border-bottom-color:var(--line-inv)}
+  header.menu-open{background:transparent;border-color:transparent;color:var(--white);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .nav{display:flex;justify-content:space-between;align-items:center;height:76px}
+  .brand{font-weight:800;letter-spacing:.14em;font-size:15px;display:flex;align-items:center;gap:10px}
+  .brand i{width:10px;height:10px;background:currentColor;border-radius:50%;display:block}
+  .nav ul{display:flex;gap:36px;list-style:none}
+  .nav ul a{position:relative;font-size:14px;font-weight:500}
+  .nav ul a::after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s}
+  .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+  .menu-btn{display:none;background:none;border:0;color:inherit;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
 
-html { scroll-behavior: smooth; overflow-x: hidden; }
+  .mobile-menu{position:fixed;inset:0;background:var(--black);color:var(--white);z-index:55;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);clip-path:circle(0 at calc(100% - 40px) 38px);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+  .mobile-menu.open{clip-path:circle(150% at calc(100% - 40px) 38px)}
+  .mobile-menu a{font-size:44px;font-weight:700;letter-spacing:-.03em;padding:6px 0;border-bottom:1px solid var(--line-inv)}
 
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: 18px;
-  line-height: 1.6;
-  overflow-x: hidden;
-  cursor: none;
-}
+  /* ===== Hero ===== */
+  .hero{min-height:min(100svh,1000px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 40px;position:relative}
+  .hero-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:auto;padding-top:24px;color:var(--gray)}
+  .status{display:flex;align-items:center;gap:8px;color:var(--black)}
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--black);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+  .hero h1{font-size:clamp(52px,11.2vw,184px);line-height:.88;letter-spacing:-.055em;font-weight:700;margin:48px 0 0}
+  .hero h1 .line{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+  .hero h1 .line > span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+  .loaded .hero h1 .line > span{transform:none}
+  .hero h1 .line:nth-child(2) > span{transition-delay:.08s}
+  .hero h1 .line:nth-child(3) > span{transition-delay:.16s}
+  .hero h1 .serif{font-weight:400;letter-spacing:-.03em}
+  .hero-foot{display:grid;grid-template-columns:1.2fr 1fr auto;gap:32px;align-items:end;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+  .hero-foot p{max-width:440px;font-size:18px}
+  .scroll-hint{display:flex;align-items:center;gap:10px;color:var(--gray)}
+  .scroll-hint span{display:block;width:1px;height:36px;background:var(--black);animation:drop 2s infinite;transform-origin:top}
+  @keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* CUSTOM CURSOR */
-.cursor {
-  width: 12px; height: 12px;
-  background: var(--neon);
-  border-radius: 50%;
-  position: fixed;
-  pointer-events: none;
-  z-index: 99999;
-  mix-blend-mode: screen;
-  transition: transform 0.1s;
-  box-shadow: 0 0 20px var(--neon), 0 0 40px var(--neon);
-}
-.cursor-ring {
-  width: 40px; height: 40px;
-  border: 1px solid rgba(0,212,255,0.5);
-  border-radius: 50%;
-  position: fixed;
-  pointer-events: none;
-  z-index: 99998;
-  transition: all 0.15s ease;
-}
+  /* ===== Botões ===== */
+  .btn{display:inline-flex;align-items:center;gap:14px;padding:18px 26px;border-radius:999px;border:1px solid var(--black);font-weight:600;font-size:15px;position:relative;overflow:hidden;isolation:isolate;cursor:pointer;background:none;font-family:inherit;color:inherit;transition:color .4s}
+  .btn::before{content:"";position:absolute;inset:0;background:var(--black);transform:translateY(101%);transition:transform .4s cubic-bezier(.7,0,.2,1);z-index:-1;border-radius:inherit}
+  .btn:hover{color:var(--white)}
+  .btn:hover::before{transform:none}
+  .btn.solid{background:var(--black);color:var(--white)}
+  .btn.solid::before{background:var(--white)}
+  .btn.solid:hover{color:var(--black)}
+  .btn.inv{border-color:var(--white);color:var(--white)}
+  .btn.inv::before{background:var(--white)}
+  .btn.inv:hover{color:var(--black)}
+  .btn svg{width:18px;height:18px}
 
-/* SCROLLBAR */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--neon2); border-radius: 4px; }
+  /* ===== Marquee ===== */
+  .marquee{background:var(--black);color:var(--white);overflow:hidden;padding:22px 0;white-space:nowrap}
+  .marquee-track{display:inline-flex;animation:marq 38s linear infinite}
+  .marquee span{font-size:clamp(22px,2.6vw,34px);font-weight:500;letter-spacing:-.02em;padding:0 28px;display:inline-flex;align-items:center;gap:56px}
+  .marquee span::after{content:"✳";font-size:.6em}
+  .marquee .serif{font-size:clamp(24px,2.8vw,38px)}
+  @keyframes marq{to{transform:translateX(-50%)}}
 
-/* NAV */
-nav {
-  position: fixed; top: 0; width: 100%; z-index: 1000;
-  padding: 0 5%;
-  display: flex; align-items: center; justify-content: space-between;
-  height: 70px;
-  background: rgba(5,7,9,0.8);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--glass-border);
-  transition: all 0.3s;
-}
-nav.scrolled { background: rgba(5,7,9,0.95); }
+  /* ===== Seções ===== */
+  section{padding:clamp(88px,12vw,160px) 0}
+  .sec-head{display:grid;grid-template-columns:1fr 2fr;gap:32px;margin-bottom:clamp(48px,7vw,88px)}
+  .sec-head h2{font-size:clamp(38px,5.6vw,80px);line-height:.95;letter-spacing:-.045em;font-weight:700}
+  .sec-head p{color:#555;max-width:520px;margin-top:20px;font-size:18px}
 
-.logo {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--white);
-  text-decoration: none;
-  display: flex; align-items: center; gap: 10px;
-}
-.logo-icon {
-  width: 38px; height: 38px;
-  background: linear-gradient(135deg, var(--neon), var(--neon2));
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.9rem;
-  color: var(--bg);
-  font-weight: 900;
-  box-shadow: 0 0 20px var(--neon-glow);
-}
-.logo span { color: var(--neon); }
+  /* Serviços */
+  .services{border-top:1px solid var(--black)}
+  .svc{border-bottom:1px solid var(--black);position:relative;isolation:isolate;cursor:default}
+  .svc::before{content:"";position:absolute;inset:0;background:var(--black);transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
+  .svc-row{display:grid;grid-template-columns:80px 1fr 1fr 40px;gap:24px;align-items:center;padding:36px 0;transition:color .4s,padding .5s}
+  .svc h3{font-size:clamp(26px,3.4vw,48px);font-weight:600;letter-spacing:-.035em;line-height:1}
+  .svc .desc{color:#555;transition:color .4s}
+  .svc .plus{width:28px;height:28px;position:relative;justify-self:end}
+  .svc .plus::before,.svc .plus::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1.5px;background:currentColor;transition:transform .4s}
+  .svc .plus::after{transform:rotate(90deg)}
+  .svc-body{display:grid;grid-template-columns:80px 1fr 1fr 40px;gap:24px;max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.7,0,.2,1),color .4s}
+  .svc-body ul{grid-column:3;list-style:none;padding-bottom:40px}
+  .svc-body li{padding:10px 0;border-top:1px solid var(--line-inv)}
+  .svc-body .note{grid-column:3;font-size:13px;color:var(--gray);margin:-24px 0 40px}
+  .svc:hover::before,.svc.open::before{transform:scaleY(1);transform-origin:top}
+  .svc:hover .svc-row,.svc.open .svc-row,.svc:hover .svc-body,.svc.open .svc-body{color:var(--white)}
+  .svc:hover .desc,.svc.open .desc{color:#BBB}
+  .svc.open .svc-body{max-height:400px}
+  .svc.open .plus::after{transform:rotate(0)}
+  .svc-row{padding-left:0}
+  .svc:hover .svc-row,.svc.open .svc-row{padding-left:20px;padding-right:20px}
+  .svc-body{padding:0 20px}
 
-.nav-links {
-  display: flex; gap: 2rem; list-style: none;
-}
-.nav-links a {
-  color: var(--gray);
-  text-decoration: none;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: color 0.3s;
-  position: relative;
-}
-.nav-links a::after {
-  content:''; position:absolute; bottom:-4px; left:0;
-  width:0; height:1px; background:var(--neon);
-  transition: width 0.3s;
-}
-.nav-links a:hover { color: var(--neon); }
-.nav-links a:hover::after { width: 100%; }
+  /* Números */
+  .numbers{background:var(--black);color:var(--white)}
+  .numbers .grid{display:grid;grid-template-columns:repeat(3,1fr)}
+  .num{padding:8px 32px 8px 0}
+  .num + .num{padding-left:32px;border-left:1px solid var(--line-inv)}
+  .num strong{display:block;font-size:clamp(72px,11vw,168px);line-height:.9;letter-spacing:-.06em;font-weight:700}
+  .num strong sup{font-size:.4em;vertical-align:top;position:relative;top:.15em;font-weight:500}
+  .num span{display:block;margin-top:16px;color:#AAA;max-width:220px}
+  .numbers .quote{margin-top:clamp(64px,9vw,120px);padding-top:40px;border-top:1px solid var(--line-inv);font-size:clamp(28px,3.8vw,54px);line-height:1.08;letter-spacing:-.03em;max-width:1100px}
+  .numbers .quote .serif{color:#BBB}
 
-.nav-cta {
-  background: transparent;
-  border: 1px solid var(--neon);
-  color: var(--neon);
-  padding: 8px 20px;
-  border-radius: 4px;
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.3s;
-  text-transform: uppercase;
-}
-.nav-cta:hover {
-  background: var(--neon);
-  color: var(--bg);
-  box-shadow: 0 0 30px var(--neon-glow);
-}
+  /* Processo */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--black)}
+  .step{padding:28px 28px 0 0}
+  .step + .step{padding-left:28px;border-left:1px solid var(--line)}
+  .step .n{font-family:"Instrument Serif",serif;font-style:italic;font-size:72px;line-height:1;display:block;margin-bottom:28px}
+  .step h3{font-size:22px;letter-spacing:-.02em;margin-bottom:10px}
+  .step p{color:#555;font-size:16px}
 
-.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
-.hamburger span { width:24px; height:2px; background:var(--neon); display:block; transition:all 0.3s; }
+  /* Sobre */
+  .about{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px);align-items:start}
+  .portrait{aspect-ratio:4/5;background:var(--black);color:var(--white);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:28px}
+  .portrait .big{font-size:clamp(120px,16vw,240px);font-weight:800;letter-spacing:-.08em;line-height:.8;position:absolute;right:-10px;bottom:-20px;color:transparent;-webkit-text-stroke:1px rgba(250,250,250,.35)}
+  .portrait .who{position:relative}
+  .portrait .who strong{display:block;font-size:28px;letter-spacing:-.02em}
+  .portrait .who span{color:#AAA}
+  .about-text h2{font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.04em;font-weight:700;margin:20px 0 28px}
+  .about-text > p{font-size:19px;color:#333;max-width:620px;margin-bottom:48px}
+  .tl{list-style:none;border-top:1px solid var(--black)}
+  .tl li{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .tl h3{font-size:19px;letter-spacing:-.02em;margin-bottom:4px}
+  .tl p{color:#555;font-size:16px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+  .facts dt{color:var(--gray);margin-bottom:6px}
+  .facts dd{font-weight:600}
 
-/* HERO */
-#hero {
-  min-height: 100vh;
-  display: flex; align-items: center;
-  position: relative;
-  overflow: hidden;
-  padding: 0 5%;
-}
+  /* Treinamentos */
+  .training{background:#F0F0EE}
+  .courses{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--black);border-left:1px solid var(--black)}
+  .course{border-right:1px solid var(--black);border-bottom:1px solid var(--black);padding:32px;min-height:280px;display:flex;flex-direction:column;position:relative;isolation:isolate;transition:color .4s}
+  .course::before{content:"";position:absolute;inset:0;background:var(--black);clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .6s cubic-bezier(.7,0,.2,1);z-index:-1}
+  .course:hover{color:var(--white)}
+  .course:hover::before{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
+  .course .tag{color:var(--gray)}
+  .course h3{font-size:28px;letter-spacing:-.03em;line-height:1.05;margin:auto 0 12px;padding-top:48px}
+  .course p{color:#555;font-size:16px;transition:color .4s}
+  .course:hover p{color:#BBB}
+  .course .go{position:absolute;top:28px;right:28px;width:22px;height:22px;transition:transform .4s}
+  .course:hover .go{transform:rotate(-45deg)}
 
-.hero-bg {
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(0,180,255,0.06) 0%, transparent 70%),
-              radial-gradient(ellipse 50% 50% at 20% 80%, rgba(0,80,150,0.05) 0%, transparent 60%);
-}
+  /* Portfólio */
+  .pf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(32px,4vw,56px) clamp(24px,3vw,40px)}
+  .pf{display:block;color:inherit}
+  .pf-img{aspect-ratio:16/10;background:#EAEAE7;overflow:hidden;position:relative}
+  .pf-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(1.001);transition:filter .7s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+  .pf:hover .pf-img img{filter:none;transform:scale(1.04)}
+  .pf-img .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(48px,7vw,96px);font-weight:800;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(10,10,10,.25)}
+  .pf-meta{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-top:18px;border-top:1px solid var(--black);margin-top:18px}
+  .pf h3{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;line-height:1.1}
+  .pf .cat{color:var(--gray);white-space:nowrap}
+  .pf p{color:#555;margin-top:8px;max-width:520px;font-size:16px}
+  .pf .open{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:600;font-size:15px}
+  .pf .open svg{width:16px;height:16px;transition:transform .4s}
+  .pf:hover .open svg{transform:rotate(-45deg)}
+  @media (min-width:981px){.pf-grid .pf:nth-child(even){margin-top:120px}}
 
-canvas#particles {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-}
+  /* Contato */
+  .contact{background:var(--black);color:var(--white);padding-bottom:40px}
+  .contact .mono{color:#999}
+  .contact h2{font-size:clamp(64px,13vw,210px);line-height:.85;letter-spacing:-.06em;font-weight:700;margin:24px 0 clamp(48px,7vw,96px)}
+  .contact h2 .serif{font-weight:400;letter-spacing:-.03em}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(40px,6vw,96px)}
+  .big-link{display:block;font-size:clamp(24px,3vw,40px);letter-spacing:-.03em;font-weight:500;padding:18px 0;border-bottom:1px solid var(--line-inv);position:relative;transition:padding .4s}
+  .big-link small{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase;color:#888;letter-spacing:.04em;margin-bottom:4px}
+  a.big-link:hover{padding-left:16px}
+  a.big-link::after{content:"↗";position:absolute;right:0;bottom:22px;font-size:.8em;opacity:0;transition:opacity .3s}
+  a.big-link:hover::after{opacity:1}
+  form{display:grid;gap:8px;align-content:start}
+  .field{position:relative;border-bottom:1px solid var(--line-inv);transition:border-color .3s}
+  .field:focus-within{border-color:var(--white)}
+  .field label{display:block;padding-top:18px;color:#888}
+  input,select,textarea{width:100%;background:none;border:0;outline:none;color:var(--white);font:inherit;font-size:22px;letter-spacing:-.01em;padding:6px 0 16px}
+  select{appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right center}
+  select option{background:#111;color:#fff;font-size:16px}
+  textarea{resize:none;min-height:96px}
+  input::placeholder,textarea::placeholder{color:#555}
+  form .btn{margin-top:28px;justify-self:start}
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(80px,10vw,140px);padding-top:24px;border-top:1px solid var(--line-inv);color:#888}
+  .wordmark{font-size:clamp(40px,15vw,250px);font-weight:800;letter-spacing:-.07em;line-height:.8;margin-top:40px;color:transparent;-webkit-text-stroke:1px rgba(250,250,250,.3);white-space:nowrap;user-select:none;width:max-content}
 
-.grid-overlay {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
-}
+  /* ===== Cursor ===== */
+  .cursor{position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:100;transform:translate(-50%,-50%);transition:width .3s,height .3s;display:none}
+  .cursor.big{width:64px;height:64px}
+  @media (hover:hover) and (pointer:fine){.cursor{display:block}}
 
-.scanline {
-  position: absolute; inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0,0,0,0.15) 2px,
-    rgba(0,0,0,0.15) 4px
-  );
-  pointer-events: none;
-}
+  /* ===== Reveal (só anima se o JS rodar) ===== */
+  .js .rv{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+  .js .rv.in{opacity:1;transform:none}
 
-.hero-content {
-  position: relative; z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-  max-width: 1400px;
-  margin: 0 auto;
-  width: 100%;
-  padding-top: 70px;
-}
+  /* WhatsApp flutuante */
+  .wa{position:fixed;right:20px;bottom:20px;z-index:50;width:56px;height:56px;border-radius:50%;background:var(--black);color:var(--white);display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);transition:transform .3s}
+  .wa:hover{transform:scale(1.08)}
+  .wa svg{width:24px;height:24px}
 
-.hero-text { }
-
-.hero-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 50px;
-  padding: 6px 16px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--neon);
-  letter-spacing: 0.15em;
-  margin-bottom: 28px;
-  backdrop-filter: blur(10px);
-}
-.hero-badge .dot {
-  width: 6px; height: 6px;
-  background: var(--neon);
-  border-radius: 50%;
-  animation: pulse-dot 2s infinite;
-}
-@keyframes pulse-dot {
-  0%,100%{box-shadow:0 0 0 0 var(--neon-glow);}
-  50%{box-shadow:0 0 0 6px transparent;}
-}
-
-.hero-headline {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 700;
-  line-height: 1.1;
-  margin-bottom: 24px;
-  letter-spacing: -0.02em;
-}
-.hero-headline .glow-word {
-  color: var(--neon);
-  text-shadow: 0 0 40px var(--neon-glow), 0 0 80px rgba(0,212,255,0.2);
-}
-.hero-headline .line2 {
-  display: block;
-  color: var(--gray);
-  font-size: 0.7em;
-  font-weight: 300;
-  margin-top: 4px;
-  letter-spacing: 0.02em;
-}
-
-.hero-sub {
-  color: var(--gray);
-  font-size: 1.05rem;
-  line-height: 1.7;
-  max-width: 520px;
-  margin-bottom: 40px;
-}
-
-.hero-btns {
-  display: flex; gap: 16px; flex-wrap: wrap;
-}
-
-.btn-primary {
-  display: inline-flex; align-items: center; gap: 10px;
-  background: var(--neon);
-  color: var(--bg);
-  padding: 14px 28px;
-  border-radius: 6px;
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: all 0.3s;
-  box-shadow: 0 0 30px var(--neon-glow);
-}
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 60px var(--neon-glow), 0 20px 40px rgba(0,0,0,0.4);
-}
-
-.btn-secondary {
-  display: inline-flex; align-items: center; gap: 10px;
-  background: transparent;
-  border: 1px solid var(--glass-border);
-  color: var(--white);
-  padding: 14px 28px;
-  border-radius: 6px;
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: all 0.3s;
-  backdrop-filter: blur(10px);
-}
-.btn-secondary:hover {
-  border-color: var(--neon);
-  color: var(--neon);
-  background: rgba(0,212,255,0.05);
-}
-
-/* HERO STATS */
-.hero-stats {
-  display: flex; gap: 40px; margin-top: 56px;
-}
-.stat-item { }
-.stat-num {
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--neon);
-  line-height: 1;
-}
-.stat-label {
-  font-size: 0.8rem;
-  color: var(--gray);
-  letter-spacing: 0.05em;
-  margin-top: 4px;
-}
-
-/* HERO VISUAL */
-.hero-visual {
-  position: relative;
-  display: flex; justify-content: center; align-items: center;
-}
-
-.profile-frame {
-  position: relative;
-  width: 380px; height: 380px;
-}
-.profile-glow {
-  position: absolute;
-  inset: -40px;
-  background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
-  border-radius: 50%;
-  animation: glow-pulse 4s ease-in-out infinite;
-}
-@keyframes glow-pulse {
-  0%,100%{opacity:0.5; transform:scale(1);}
-  50%{opacity:1; transform:scale(1.1);}
-}
-
-.profile-ring {
-  position: absolute; inset: 0;
-  border: 1px solid var(--glass-border);
-  border-radius: 50%;
-  animation: spin-slow 20s linear infinite;
-}
-.profile-ring::before {
-  content:'';
-  position: absolute;
-  top: -3px; left: 50%;
-  transform: translateX(-50%);
-  width: 6px; height: 6px;
-  background: var(--neon);
-  border-radius: 50%;
-  box-shadow: 0 0 15px var(--neon);
-}
-.profile-ring2 {
-  position: absolute;
-  inset: -20px;
-  border: 1px dashed rgba(0,212,255,0.2);
-  border-radius: 50%;
-  animation: spin-slow 30s linear infinite reverse;
-}
-@keyframes spin-slow { to { transform: rotate(360deg); } }
-
-.profile-img-wrap {
-  position: absolute;
-  inset: 20px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--bg3), var(--dark-gray));
-  border: 2px solid var(--glass-border);
-  display: flex; align-items: center; justify-content: center;
-}
-.profile-img-wrap img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  filter: brightness(0.9) contrast(1.05);
-}
-.profile-placeholder {
-  font-size: 8rem;
-  color: var(--neon);
-  opacity: 0.3;
-}
-
-.floating-card {
-  position: absolute;
-  background: rgba(13,17,23,0.9);
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  padding: 12px 16px;
-  backdrop-filter: blur(20px);
-  display: flex; align-items: center; gap: 10px;
-  font-size: 0.8rem;
-  white-space: nowrap;
-  animation: float 4s ease-in-out infinite;
-}
-.floating-card:nth-child(2) { animation-delay: 1.5s; }
-.floating-card:nth-child(3) { animation-delay: 0.8s; }
-@keyframes float {
-  0%,100%{transform:translateY(0);}
-  50%{transform:translateY(-8px);}
-}
-.floating-card .icon { color: var(--neon); font-size: 1rem; }
-.card-top { top: 10px; right: -30px; }
-.card-bottom { bottom: 60px; left: -50px; }
-.card-mid { top: 50%; right: -60px; transform: translateY(-50%); }
-
-/* SECTIONS */
-section { padding: 100px 5%; }
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--neon);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-  display: flex; align-items: center; gap: 12px;
-}
-.section-label::before {
-  content:'';
-  width: 30px; height: 1px;
-  background: var(--neon);
-}
-.section-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-  font-weight: 700;
-  line-height: 1.1;
-  margin-bottom: 16px;
-}
-.section-title .accent { color: var(--neon); }
-.section-sub {
-  color: var(--gray);
-  font-size: 1rem;
-  max-width: 600px;
-  margin-bottom: 60px;
-}
-
-/* DIVIDER */
-.divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--neon-glow), transparent);
-  margin: 0 5%;
-}
-
-/* SERVICES */
-#services { background: var(--bg2); }
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.service-card {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  padding: 32px 24px;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.4s;
-  cursor: default;
-}
-.service-card::before {
-  content:'';
-  position:absolute; inset:0;
-  background: linear-gradient(135deg, rgba(0,212,255,0.05), transparent);
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-.service-card:hover {
-  border-color: rgba(0,212,255,0.4);
-  transform: translateY(-6px);
-  box-shadow: 0 20px 60px rgba(0,212,255,0.1), 0 0 0 1px rgba(0,212,255,0.2);
-}
-.service-card:hover::before { opacity: 1; }
-
-.service-icon {
-  width: 52px; height: 52px;
-  background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(0,150,200,0.1));
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.3rem;
-  color: var(--neon);
-  margin-bottom: 20px;
-  transition: all 0.3s;
-}
-.service-card:hover .service-icon {
-  box-shadow: 0 0 30px var(--neon-glow);
-}
-
-.service-title {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 10px;
-  letter-spacing: 0.05em;
-}
-.service-desc {
-  font-size: 0.85rem;
-  color: var(--gray);
-  line-height: 1.6;
-}
-.service-arrow {
-  margin-top: 20px;
-  color: var(--neon);
-  font-size: 0.8rem;
-  opacity: 0;
-  transition: opacity 0.3s;
-  display: flex; align-items: center; gap: 6px;
-  font-family: var(--font-mono);
-}
-.service-card:hover .service-arrow { opacity: 1; }
-
-/* ABOUT STRIP */
-#about-strip {
-  background: var(--bg);
-  position: relative;
-  overflow: hidden;
-}
-.about-strip-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-.about-img-side {
-  position: relative;
-}
-.about-terminal {
-  background: var(--bg3);
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  overflow: hidden;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-}
-.terminal-bar {
-  background: rgba(0,212,255,0.05);
-  border-bottom: 1px solid var(--glass-border);
-  padding: 10px 16px;
-  display: flex; align-items: center; gap: 8px;
-}
-.t-dot { width:10px;height:10px;border-radius:50%; }
-.t-dot.r{background:#ff5f56;} .t-dot.y{background:#febc2e;} .t-dot.g{background:#28c840;}
-.terminal-title { color:var(--gray); font-size:0.7rem; margin-left:8px; }
-.terminal-body { padding: 20px; }
-.t-line { margin-bottom: 6px; color: var(--gray); }
-.t-line .prompt { color: var(--neon); margin-right: 8px; }
-.t-line .cmd { color: var(--white); }
-.t-line .out { color: #5fad56; }
-.t-line .val { color: #e5c07b; }
-.cursor-blink {
-  display:inline-block; width:8px; height:14px;
-  background:var(--neon); animation:blink 1s infinite; vertical-align:middle;
-}
-@keyframes blink { 0%,49%{opacity:1;}50%,100%{opacity:0;} }
-
-.about-text-side {}
-.timeline {
-  margin-top: 40px;
-  position: relative;
-  padding-left: 24px;
-}
-.timeline::before {
-  content:''; position:absolute; left:0; top:8px; bottom:0;
-  width:1px; background:linear-gradient(180deg, var(--neon), transparent);
-}
-.tl-item {
-  position: relative;
-  margin-bottom: 28px;
-}
-.tl-item::before {
-  content:''; position:absolute; left:-28px; top:6px;
-  width:8px; height:8px;
-  border-radius:50%; background:var(--neon);
-  box-shadow: 0 0 10px var(--neon);
-}
-.tl-year {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--neon);
-  letter-spacing: 0.1em;
-  margin-bottom: 4px;
-}
-.tl-title {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-.tl-desc { font-size: 0.85rem; color: var(--gray); }
-
-/* SKILLS */
-.skills-wrap { margin-top: 30px; }
-.skill-row {
-  margin-bottom: 14px;
-}
-.skill-name {
-  display: flex; justify-content: space-between;
-  font-size: 0.85rem;
-  margin-bottom: 6px;
-}
-.skill-name span:last-child { color: var(--neon); font-family: var(--font-mono); }
-.skill-bar {
-  height: 4px;
-  background: rgba(0,212,255,0.1);
-  border-radius: 4px;
-  overflow: hidden;
-}
-.skill-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--neon2), var(--neon));
-  border-radius: 4px;
-  box-shadow: 0 0 10px var(--neon-glow);
-  width: 0;
-  transition: width 1.5s ease;
-}
-
-/* SERVICES DETAIL */
-#services-detail { background: var(--bg3); }
-.svc-tabs {
-  display: flex; gap: 4px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 10px;
-  padding: 4px;
-  margin-bottom: 50px;
-  width: fit-content;
-}
-.svc-tab {
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gray);
-  cursor: pointer;
-  transition: all 0.3s;
-  border: none;
-  background: transparent;
-}
-.svc-tab.active, .svc-tab:hover {
-  background: var(--neon);
-  color: var(--bg);
-}
-.svc-panel { display: none; }
-.svc-panel.active { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-
-.svc-item {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  padding: 24px;
-  transition: all 0.3s;
-}
-.svc-item:hover {
-  border-color: rgba(0,212,255,0.3);
-  transform: translateY(-3px);
-}
-.svc-item-icon { font-size: 1.5rem; color: var(--neon); margin-bottom: 12px; }
-.svc-item-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
-.svc-item-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.6; }
-
-.ethics-notice {
-  margin-top: 40px;
-  background: rgba(0,212,255,0.04);
-  border: 1px solid rgba(0,212,255,0.2);
-  border-left: 3px solid var(--neon);
-  border-radius: 8px;
-  padding: 16px 20px;
-  display: flex; align-items: center; gap: 12px;
-  font-size: 0.85rem;
-  color: var(--gray);
-}
-.ethics-notice i { color: var(--neon); font-size: 1.1rem; }
-
-/* AI SECTION */
-#ai-section {
-  background: var(--bg2);
-  position: relative;
-  overflow: hidden;
-}
-.ai-bg {
-  position: absolute;
-  right: -200px; top: 50%;
-  transform: translateY(-50%);
-  width: 700px; height: 700px;
-  background: radial-gradient(circle, rgba(0,212,255,0.05), transparent 70%);
-  pointer-events: none;
-}
-
-.ai-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-}
-.ai-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-.ai-card {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  padding: 20px;
-  transition: all 0.3s;
-}
-.ai-card:hover {
-  border-color: rgba(0,212,255,0.35);
-  box-shadow: 0 0 30px rgba(0,212,255,0.08);
-  transform: scale(1.02);
-}
-.ai-card-icon { font-size: 1.4rem; color: var(--neon); margin-bottom: 10px; }
-.ai-card-title { font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
-.ai-card-desc { font-size: 0.78rem; color: var(--gray); line-height: 1.5; }
-
-/* COURSES */
-#courses { background: var(--bg); }
-.courses-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-.course-card {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  padding: 28px 22px;
-  transition: all 0.4s;
-  position: relative;
-  overflow: hidden;
-}
-.course-card::after {
-  content:'';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--neon), transparent);
-  transform: scaleX(0);
-  transition: transform 0.4s;
-}
-.course-card:hover { transform: translateY(-6px); border-color: rgba(0,212,255,0.3); }
-.course-card:hover::after { transform: scaleX(1); }
-.course-icon { font-size: 2rem; color: var(--neon); margin-bottom: 16px; }
-.course-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
-.course-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.6; margin-bottom: 20px; }
-.course-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: transparent;
-  border: 1px solid var(--neon);
-  color: var(--neon);
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-family: var(--font-display);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: all 0.3s;
-  cursor: pointer;
-}
-.course-btn:hover {
-  background: var(--neon);
-  color: var(--bg);
-  box-shadow: 0 0 20px var(--neon-glow);
-}
-
-/* PORTFOLIO */
-#portfolio { background: var(--bg3); }
-.portfolio-filters {
-  display: flex; gap: 10px; flex-wrap: wrap;
-  margin-bottom: 40px;
-}
-.filter-btn {
-  padding: 8px 18px;
-  border-radius: 50px;
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border: 1px solid var(--glass-border);
-  background: transparent;
-  color: var(--gray);
-  cursor: pointer;
-  transition: all 0.3s;
-}
-.filter-btn.active, .filter-btn:hover {
-  border-color: var(--neon);
-  color: var(--neon);
-  background: rgba(0,212,255,0.05);
-}
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.portfolio-item {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  aspect-ratio: 16/10;
-  background: var(--dark-gray);
-  border: 1px solid var(--glass-border);
-  cursor: pointer;
-  transition: all 0.4s;
-}
-.portfolio-item:hover { transform: scale(1.02); border-color: rgba(0,212,255,0.3); }
-.portfolio-thumb {
-  width: 100%; height: 100%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 3rem;
-  color: var(--neon);
-  opacity: 0.2;
-  position: relative;
-}
-.portfolio-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(5,7,9,0.8));
-  opacity: 0;
-  transition: opacity 0.4s;
-  display: flex; align-items: flex-end;
-  padding: 20px;
-}
-.portfolio-item:hover .portfolio-overlay { opacity: 1; }
-.portfolio-info {}
-.portfolio-tag {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--neon);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin-bottom: 4px;
-}
-.portfolio-name { font-family: var(--font-display); font-size: 1rem; font-weight: 600; }
-.portfolio-bg-icon {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 5rem;
-  color: var(--neon);
-  opacity: 0.06;
-}
-
-/* TESTIMONIALS */
-#testimonials { background: var(--bg2); }
-.testi-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-.testi-card {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  padding: 28px;
-  transition: all 0.3s;
-  position: relative;
-}
-.testi-card:hover {
-  border-color: rgba(0,212,255,0.25);
-  transform: translateY(-4px);
-}
-.testi-quote {
-  font-size: 2rem;
-  color: var(--neon);
-  opacity: 0.4;
-  font-family: Georgia, serif;
-  line-height: 1;
-  margin-bottom: 16px;
-}
-.testi-text {
-  font-size: 0.9rem;
-  color: var(--gray);
-  line-height: 1.7;
-  margin-bottom: 20px;
-  font-style: italic;
-}
-.testi-author {
-  display: flex; align-items: center; gap: 12px;
-}
-.testi-avatar {
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--neon2), var(--dark-gray));
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: var(--bg);
-  border: 2px solid var(--glass-border);
-}
-.testi-name { font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; }
-.testi-role { font-size: 0.75rem; color: var(--neon); font-family: var(--font-mono); }
-.stars { color: #ffd700; font-size: 0.8rem; margin-bottom: 14px; }
-
-/* NUMBERS */
-#numbers {
-  background: var(--bg);
-  border-top: 1px solid var(--glass-border);
-  border-bottom: 1px solid var(--glass-border);
-}
-.numbers-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 40px;
-  text-align: center;
-}
-.num-item {}
-.num-val {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4vw, 3.5rem);
-  font-weight: 800;
-  color: var(--neon);
-  line-height: 1;
-  text-shadow: 0 0 40px var(--neon-glow);
-}
-.num-label {
-  font-size: 0.85rem;
-  color: var(--gray);
-  margin-top: 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.num-divider {
-  width: 1px;
-  background: var(--glass-border);
-}
-
-/* CONTACT */
-#contact { background: var(--bg3); }
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: start;
-}
-.contact-info {}
-.contact-links {
-  margin-top: 36px;
-  display: flex; flex-direction: column; gap: 16px;
-}
-.contact-link {
-  display: flex; align-items: center; gap: 16px;
-  padding: 16px 20px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 10px;
-  text-decoration: none;
-  color: var(--white);
-  transition: all 0.3s;
-}
-.contact-link:hover {
-  border-color: rgba(0,212,255,0.4);
-  background: rgba(0,212,255,0.04);
-  transform: translateX(6px);
-}
-.contact-link-icon {
-  width: 40px; height: 40px;
-  background: rgba(0,212,255,0.1);
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  color: var(--neon);
-  font-size: 1.1rem;
-  flex-shrink: 0;
-}
-.contact-link-text {}
-.contact-link-label { font-size: 0.75rem; color: var(--gray); font-family: var(--font-mono); }
-.contact-link-val { font-size: 0.9rem; font-weight: 500; }
-
-/* FORM */
-.contact-form {}
-.form-group { margin-bottom: 20px; }
-.form-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--neon);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-.form-input, .form-textarea {
-  width: 100%;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 8px;
-  padding: 14px 18px;
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  outline: none;
-  transition: all 0.3s;
-  backdrop-filter: blur(10px);
-}
-.form-input:focus, .form-textarea:focus {
-  border-color: rgba(0,212,255,0.5);
-  box-shadow: 0 0 20px rgba(0,212,255,0.08);
-}
-.form-textarea { height: 130px; resize: vertical; }
-.form-input::placeholder, .form-textarea::placeholder { color: var(--gray); }
-
-/* FOOTER */
-footer {
-  background: var(--bg);
-  border-top: 1px solid var(--glass-border);
-  padding: 50px 5% 30px;
-}
-.footer-inner {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 60px;
-  margin-bottom: 40px;
-}
-.footer-brand .logo { margin-bottom: 16px; display: inline-flex; }
-.footer-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.7; max-width: 280px; }
-
-.footer-col h4 {
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-  color: var(--white);
-}
-.footer-col ul { list-style: none; }
-.footer-col ul li { margin-bottom: 10px; }
-.footer-col ul a {
-  font-size: 0.85rem;
-  color: var(--gray);
-  text-decoration: none;
-  transition: color 0.3s;
-}
-.footer-col ul a:hover { color: var(--neon); }
-
-.footer-bottom {
-  border-top: 1px solid var(--glass-border);
-  padding-top: 24px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.footer-bottom-text {
-  font-size: 0.8rem;
-  color: var(--gray);
-  font-family: var(--font-mono);
-}
-.footer-social {
-  display: flex; gap: 12px;
-}
-.social-btn {
-  width: 36px; height: 36px;
-  border: 1px solid var(--glass-border);
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  color: var(--gray);
-  text-decoration: none;
-  font-size: 0.85rem;
-  transition: all 0.3s;
-}
-.social-btn:hover {
-  border-color: var(--neon);
-  color: var(--neon);
-  background: rgba(0,212,255,0.05);
-  box-shadow: 0 0 15px rgba(0,212,255,0.1);
-}
-
-/* WA FLOAT */
-.wa-float {
-  position: fixed;
-  bottom: 30px; right: 30px;
-  width: 56px; height: 56px;
-  background: #25D366;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.5rem;
-  color: white;
-  text-decoration: none;
-  z-index: 999;
-  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
-  transition: all 0.3s;
-  animation: wa-pulse 3s ease-in-out infinite;
-}
-.wa-float:hover {
-  transform: scale(1.1);
-  box-shadow: 0 8px 40px rgba(37,211,102,0.5);
-}
-@keyframes wa-pulse {
-  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4);}
-  50%{box-shadow:0 4px 30px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.1);}
-}
-
-/* MODAL */
-.modal-overlay {
-  position: fixed; inset: 0;
-  background: rgba(5,7,9,0.9);
-  backdrop-filter: blur(10px);
-  z-index: 2000;
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.3s;
-}
-.modal-overlay.active { opacity: 1; pointer-events: all; }
-.modal-box {
-  background: var(--bg3);
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  padding: 40px;
-  max-width: 500px;
-  width: 90%;
-  transform: scale(0.9);
-  transition: transform 0.3s;
-}
-.modal-overlay.active .modal-box { transform: scale(1); }
-.modal-close {
-  position: absolute;
-  top: 16px; right: 20px;
-  background: none; border: none;
-  color: var(--gray); font-size: 1.2rem;
-  cursor: pointer;
-  transition: color 0.3s;
-}
-.modal-close:hover { color: var(--neon); }
-.modal-box { position: relative; }
-.modal-icon { font-size: 2rem; color: var(--neon); margin-bottom: 16px; }
-.modal-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
-.modal-desc { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
-
-/* MOBILE MENU */
-.mobile-menu {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(5,7,9,0.98);
-  backdrop-filter: blur(20px);
-  z-index: 999;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 30px;
-}
-.mobile-menu.open { display: flex; }
-.mobile-menu a {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--white);
-  text-decoration: none;
-  letter-spacing: 0.1em;
-  transition: color 0.3s;
-}
-.mobile-menu a:hover { color: var(--neon); }
-.mobile-close {
-  position: absolute; top: 24px; right: 24px;
-  background: none; border: none;
-  color: var(--gray); font-size: 1.5rem;
-  cursor: pointer;
-}
-
-/* ANIMATIONS */
-.fade-up {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.7s ease;
-}
-.fade-up.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* RESPONSIVE */
-@media (max-width: 1100px) {
-  .services-grid { grid-template-columns: repeat(2, 1fr); }
-  .courses-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 900px) {
-  .hero-content { grid-template-columns: 1fr; gap: 40px; }
-  .hero-visual { display: none; }
-  .about-strip-inner { grid-template-columns: 1fr; gap: 40px; }
-  .ai-grid { grid-template-columns: 1fr; }
-  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-  .testi-grid { grid-template-columns: 1fr; }
-  .footer-inner { grid-template-columns: 1fr 1fr; }
-  .numbers-grid { grid-template-columns: 1fr 1fr; }
-  .portfolio-grid { grid-template-columns: 1fr 1fr; }
-  .nav-links { display: none; }
-  .nav-cta { display: none; }
-  .hamburger { display: flex; }
-  .svc-panel.active { grid-template-columns: 1fr 1fr; }
-  .svc-tabs { overflow-x: auto; }
-}
-@media (max-width: 600px) {
-  .services-grid { grid-template-columns: 1fr; }
-  .courses-grid { grid-template-columns: 1fr; }
-  .portfolio-grid { grid-template-columns: 1fr; }
-  .numbers-grid { grid-template-columns: 1fr 1fr; }
-  .footer-inner { grid-template-columns: 1fr; gap: 30px; }
-  .svc-panel.active { grid-template-columns: 1fr; }
-  .hero-headline { font-size: 1.7rem; }
-  section { padding: 70px 4%; }
-  .ai-cards { grid-template-columns: 1fr; }
-}
+  /* ===== Responsivo ===== */
+  @media (max-width:980px){
+    .sec-head{grid-template-columns:1fr}
+    .hero-foot{grid-template-columns:1fr}
+    .scroll-hint{display:none}
+    .steps{grid-template-columns:1fr 1fr}
+    .step:nth-child(3){padding-left:0;border-left:0}
+    .step{padding-bottom:40px}
+    .about{grid-template-columns:1fr}
+    .portrait{aspect-ratio:auto;min-height:340px}
+    .courses{grid-template-columns:1fr 1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .pf-grid{gap:48px 24px}
+    .svc-row,.svc-body{grid-template-columns:48px 1fr 28px}
+    .svc .desc{display:none}
+    .svc-body ul,.svc-body .note{grid-column:2}
+  }
+  @media (max-width:680px){
+    body{font-size:16px}
+    .nav ul{display:none}
+    .menu-btn{display:block}
+    .numbers .grid{grid-template-columns:1fr}
+    .num,.num + .num{padding:28px 0;border-left:0;border-bottom:1px solid var(--line-inv)}
+    .steps,.courses,.facts{grid-template-columns:1fr}
+    .step,.step + .step{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}
+    .tl li{grid-template-columns:1fr;gap:4px}
+    .course{min-height:220px}
+    .hero-foot .btn{width:100%;justify-content:space-between}
+    input,select,textarea{font-size:19px}
+    .mobile-menu a{font-size:36px}
+    .hero h1{font-size:15.5vw;margin-top:64px}
+    .hero{min-height:0;padding-top:100px}
+    .pf-grid{grid-template-columns:1fr}
+    .nav{height:64px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .hero h1 .line > span{transform:none}
+    .js .rv{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 
-<!-- CUSTOM CURSOR -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2.1 12 .1 5.5.1.2 5.4.2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.3z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
 
-<!-- WA FLOAT -->
-<a href="https://wa.me/5575992387468" class="wa-float" target="_blank" title="WhatsApp">
-  <i class="fab fa-whatsapp"></i>
-</a>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
 
-<!-- MOBILE MENU -->
+<header>
+  <nav class="wrap nav">
+    <a href="#topo" class="brand"><i></i>CODINGTECH</a>
+    <ul>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#processo">Processo</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li data-pf-link hidden><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#treinamentos">Treinamentos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+  </nav>
+</header>
+
 <div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-close" onclick="closeMobileMenu()"><i class="fas fa-times"></i></button>
-  <a href="#hero" onclick="closeMobileMenu()">Início</a>
-  <a href="#about-strip" onclick="closeMobileMenu()">Sobre</a>
-  <a href="#services-detail" onclick="closeMobileMenu()">Serviços</a>
-  <a href="#courses" onclick="closeMobileMenu()">Cursos</a>
-  <a href="#portfolio" onclick="closeMobileMenu()">Portfólio</a>
-  <a href="#contact" onclick="closeMobileMenu()">Contato</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#processo">Processo</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#portfolio" data-pf-link hidden>Portfólio</a>
+  <a href="#treinamentos">Treinamentos</a>
+  <a href="#contato">Contato</a>
 </div>
 
-<!-- MODAL -->
-<div class="modal-overlay" id="modal">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
-    <div class="modal-icon" id="modalIcon"></div>
-    <div class="modal-title" id="modalTitle"></div>
-    <div class="modal-desc" id="modalDesc"></div>
-    <br>
-    <a href="https://wa.me/5575992387468" class="btn-primary" style="margin-top:16px;display:inline-flex;" target="_blank">
-      <i class="fab fa-whatsapp"></i> Solicitar via WhatsApp
-    </a>
-  </div>
-</div>
-
-<!-- NAV -->
-<nav id="navbar">
-  <a href="#hero" class="logo">
-    <div class="logo-icon">C</div>
-    CodingTech
-  </a>
-  <ul class="nav-links">
-    <li><a href="#hero">Início</a></li>
-    <li><a href="#about-strip">Sobre</a></li>
-    <li><a href="#services-detail">Serviços</a></li>
-    <li><a href="#courses">Cursos</a></li>
-    <li><a href="#portfolio">Portfólio</a></li>
-    <li><a href="#contact">Contato</a></li>
-  </ul>
-  <a href="https://wa.me/5575992387468" class="nav-cta" target="_blank">
-    <i class="fab fa-whatsapp"></i> WhatsApp
-  </a>
-  <div class="hamburger" onclick="openMobileMenu()">
-    <span></span><span></span><span></span>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <canvas id="particles"></canvas>
-  <div class="grid-overlay"></div>
-  <div class="scanline"></div>
-
-  <div class="hero-content">
-    <div class="hero-text">å
-      <div class="hero-badge">
-        <div class="dot"></div>
-        <span>Disponível para projetos</span>
+<main id="topo">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap" style="width:100%;display:flex;flex-direction:column;flex:1">
+      <div class="hero-meta mono">
+        <span class="status"><i></i>Disponível para novos projetos</span>
+        <span>Antas, Bahia — <span id="clock">--:--</span></span>
       </div>
-      <h1 class="hero-headline">
-        Tecnologia<br>
-        <span class="glow-word">além do comum.</span>
-        <span class="line2">Sistemas · Inteligência Artificial · Investigação Digital</span>
+      <h1>
+        <span class="line"><span>Tecnologia</span></span>
+        <span class="line"><span>que <span class="serif">resolve</span>,</span></span>
+        <span class="line"><span>sem ruído.</span></span>
       </h1>
-      <p class="hero-sub">
-        Tecnologia, Inteligência Artificial e Investigação Digital aplicadas para pessoas e empresas. Desenvolvimento de sistemas, suporte em TI, automações inteligentes e soluções digitais modernas.
-      </p>
-      <div class="hero-btns">
-        <a href="https://wa.me/5575992387468" class="btn-primary" target="_blank">
-          <i class="fab fa-whatsapp"></i> Fale pelo WhatsApp
-        </a>
-        <a href="#services-detail" class="btn-secondary">
-          <i class="fas fa-arrow-down"></i> Ver Serviços
-        </a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-num" data-target="150">150+</div>
-          <div class="stat-label">Projetos Entregues</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num" data-target="8">4+</div>
-          <div class="stat-label">Anos de Experiência</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num" data-target="30">20+</div>
-          <div class="stat-label">Municípios Atendidos</div>
-        </div>
+      <div class="hero-foot">
+        <p>Sistemas, inteligência artificial e TI para clínicas, empresas e prefeituras. Você fala direto com quem executa.</p>
+        <div><a class="btn solid" href="#contato">Iniciar um projeto <svg><use href="#i-arrow"/></svg></a></div>
+        <div class="scroll-hint mono">Role <span></span></div>
       </div>
     </div>
+  </section>
 
-    <div class="hero-visual">
-      <div class="profile-frame">
-        <div class="profile-glow"></div>
-        <div class="profile-ring"></div>
-        <div class="profile-ring2"></div>
-        <div class="profile-img-wrap">
-          <div class="profile-placeholder"><i class="fas fa-user"></i></div>
-        </div>
-        <div class="floating-card card-top">
-          <div class="icon"><i class="fas fa-brain"></i></div>
-          <div>
-            <div style="font-family:var(--font-display);font-size:0.7rem;font-weight:700">Inteligência Artificial</div>
-            <div style="font-size:0.65rem;color:var(--neon);font-family:var(--font-mono)">Ativo · Treinamento</div>
-          </div>
-        </div>
-        <div class="floating-card card-bottom">
-          <div class="icon"><i class="fas fa-search"></i></div>
-          <div>
-            <div style="font-family:var(--font-display);font-size:0.7rem;font-weight:700">Investigação Digital</div>
-            <div style="font-size:0.65rem;color:var(--neon);font-family:var(--font-mono)">OSINT · Análise</div>
-          </div>
-        </div>
-        <div class="floating-card card-mid">
-          <div class="icon"><i class="fas fa-check-circle"></i></div>
-          <div>
-            <div style="font-family:var(--font-display);font-size:0.7rem;font-weight:700">+150 Projetos</div>
-            <div style="font-size:0.65rem;color:#28c840;font-family:var(--font-mono)">Concluídos</div>
-          </div>
-        </div>
-      </div>
+  <!-- MARQUEE -->
+  <div class="marquee" aria-label="Setores atendidos">
+    <div class="marquee-track">
+      <span>Clínicas e hospitais</span><span class="serif">Prefeituras</span><span>Secretarias municipais</span><span class="serif">Comércio</span><span>Profissionais liberais</span><span class="serif">Pequenas empresas</span>
+      <span aria-hidden="true">Clínicas e hospitais</span><span class="serif" aria-hidden="true">Prefeituras</span><span aria-hidden="true">Secretarias municipais</span><span class="serif" aria-hidden="true">Comércio</span><span aria-hidden="true">Profissionais liberais</span><span class="serif" aria-hidden="true">Pequenas empresas</span>
     </div>
   </div>
-</section>
 
-<div class="divider"></div>
-
-<!-- SERVICES OVERVIEW -->
-<section id="services">
-  <div class="section-label">Especialidades</div>
-  <h2 class="section-title">O que posso fazer <span class="accent">por você</span></h2>
-  <p class="section-sub">Soluções completas em tecnologia para transformar sua empresa e vida digital.</p>
-  <div class="services-grid">
-    <div class="service-card fade-up">
-      <div class="service-icon"><i class="fas fa-code"></i></div>
-      <div class="service-title">Desenvolvimento de Sites</div>
-      <div class="service-desc">Sites institucionais, landing pages e portais modernos com design premium e performance otimizada.</div>
-      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
-    </div>
-    <div class="service-card fade-up">
-      <div class="service-icon"><i class="fas fa-layer-group"></i></div>
-      <div class="service-title">Desenvolvimento de Sistemas</div>
-      <div class="service-desc">Sistemas empresariais, dashboards e automações sob medida para otimizar processos.</div>
-      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
-    </div>
-    <div class="service-card fade-up">
-      <div class="service-icon"><i class="fas fa-brain"></i></div>
-      <div class="service-title">Inteligência Artificial</div>
-      <div class="service-desc">Automações com IA, chatbots inteligentes e treinamento de equipes para o futuro digital.</div>
-      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
-    </div>
-    <div class="service-card fade-up">
-      <div class="service-icon"><i class="fas fa-search-location"></i></div>
-      <div class="service-title">Investigação Digital</div>
-      <div class="service-desc">Análise OSINT, localização de pessoas e inteligência digital com ética e responsabilidade.</div>
-      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
-    </div>
-    <div class="service-card fade-up">
-      <div class="service-icon"><i class="fas fa-headset"></i></div>
-      <div class="service-title">Suporte em TI</div>
-      <div class="service-desc">Manutenção, suporte remoto e presencial para clínicas, hospitais e setor público.</div>
-      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
-    </div>
-    <div class="service-card fade-up">
-      <div class="service-icon"><i class="fas fa-network-wired"></i></div>
-      <div class="service-title">Infraestrutura e Redes</div>
-      <div class="service-desc">Configuração de redes, servidores, segurança digital e infraestrutura corporativa.</div>
-      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
-    </div>
-    <div class="service-card fade-up">
-      <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
-      <div class="service-title">Aulas de Informática</div>
-      <div class="service-desc">Aulas particulares de informática básica, Word, Excel, internet e ferramentas de produtividade.</div>
-      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
-    </div>
-    <div class="service-card fade-up">
-      <div class="service-icon"><i class="fas fa-robot"></i></div>
-      <div class="service-title">Automação Empresarial</div>
-      <div class="service-desc">Automação de processos, integração de sistemas e fluxos inteligentes para empresas modernas.</div>
-      <div class="service-arrow"><i class="fas fa-arrow-right"></i> Ver mais</div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- NUMBERS -->
-<section id="numbers">
-  <div class="numbers-grid">
-    <div class="num-item fade-up">
-      <div class="num-val" data-target="150">0</div>
-      <div class="num-label">Projetos entregues</div>
-    </div>
-    <div class="num-item fade-up">
-      <div class="num-val" data-target="4">0</div>
-      <div class="num-label">Anos de experiência</div>
-    </div>
-    <div class="num-item fade-up">
-      <div class="num-val" data-target="20">0</div>
-      <div class="num-label">Municípios da Bahia</div>
-    </div>
-    <div class="num-item fade-up">
-      <div class="num-val" data-target="98">0</div>
-      <div class="num-label">% de satisfação</div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ABOUT -->
-<section id="about-strip">
-  <div class="about-strip-inner">
-    <div class="about-img-side fade-up">
-      <div class="about-terminal">
-        <div class="terminal-bar">
-          <div class="t-dot r"></div>
-          <div class="t-dot y"></div>
-          <div class="t-dot g"></div>
-          <div class="terminal-title">diogo@codingtech ~ profile.sh</div>
-        </div>
-        <div class="terminal-body">
-          <div class="t-line"><span class="prompt">$</span><span class="cmd">cat perfil.txt</span></div>
-          <div class="t-line"><br></div>
-          <div class="t-line"><span class="out">Nome:</span> <span class="val">Diogo Souza</span></div>
-          <div class="t-line"><span class="out">Cargo:</span> <span class="val">Especialista em Tecnologia</span></div>
-          <div class="t-line"><span class="out">Empresa:</span> <span class="val">CodingTech</span></div>
-          <div class="t-line"><span class="out">Localização:</span> <span class="val">Antas-Bahia, Brasil</span></div>
-          <div class="t-line"><br></div>
-          <div class="t-line"><span class="prompt">$</span><span class="cmd">ls habilidades/</span></div>
-          <div class="t-line"><span class="out">→ Desenvolvimento Web/Sistemas</span></div>
-          <div class="t-line"><span class="out">→ Inteligência Artificial</span></div>
-          <div class="t-line"><span class="out">→ Investigação Digital (OSINT)</span></div>
-          <div class="t-line"><span class="out">→ Suporte TI · Redes · Infra</span></div>
-          <div class="t-line"><span class="out">→ Automação Empresarial</span></div>
-          <div class="t-line"><br></div>
-          <div class="t-line"><span class="prompt">$</span><span class="cmd">status --disponivel</span></div>
-          <div class="t-line"><span class="out">✔ Disponível para novos projetos</span></div>
-          <div class="t-line"><span class="prompt">$</span> <span class="cursor-blink"></span></div>
-        </div>
-      </div>
-
-      <div class="skills-wrap" style="margin-top:30px;">
-        <div class="skill-row">
-          <div class="skill-name"><span>Desenvolvimento Web</span><span>95%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--w:95%"></div></div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-name"><span>Inteligência Artificial</span><span>88%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-name"><span>Investigação Digital</span><span>90%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-name"><span>Redes e Infraestrutura</span><span>85%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-name"><span>Suporte Técnico</span><span>98%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--w:98%"></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="about-text-side">
-      <div class="section-label">Sobre Diogo Souza</div>
-      <h2 class="section-title">Uma trajetória construída em <span class="accent">tecnologia real</span></h2>
-      <p style="color:var(--gray);font-size:0.95rem;line-height:1.8;">
-        Com mais de 8 anos de experiência, Diogo Souza é especialista em Tecnologia da Informação, Inteligência Artificial e Investigação Digital. Atuou em clínicas, hospitais e no setor público, desenvolvendo soluções completas para as demandas mais complexas da era digital.
-      </p>
-
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-year">// INÍCIO DA TRAJETÓRIA</div>
-          <div class="tl-title">Técnico de Suporte em TI</div>
-          <div class="tl-desc">Início na área com foco em suporte técnico, manutenção de hardware e infraestrutura. Atendimento em clínicas, hospitais e órgãos públicos na Bahia.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-year">// EVOLUÇÃO DIGITAL</div>
-          <div class="tl-title">Desenvolvimento de Sistemas e Web</div>
-          <div class="tl-desc">Expansão para desenvolvimento de sites institucionais, sistemas empresariais, dashboards e landing pages com foco em performance e resultado.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-year">// INTELIGÊNCIA ARTIFICIAL</div>
-          <div class="tl-title">Projetos em IA e Automação</div>
-          <div class="tl-desc">Implementação de projetos com Inteligência Artificial, chatbots, automações empresariais e imersões em IA para municípios da Bahia.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-year">// INVESTIGAÇÃO DIGITAL</div>
-          <div class="tl-title">OSINT e Localização de Pessoas</div>
-          <div class="tl-desc">Atuação em investigação digital com técnicas OSINT, análise de informações públicas, localização de pessoas e apoio familiar com responsabilidade e ética.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-year">// HOJE</div>
-          <div class="tl-title">Fundador · CodingTech</div>
-          <div class="tl-desc">À frente da CodingTech, oferecendo soluções completas em tecnologia para empresas e pessoas que buscam transformação digital real.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- SERVICES DETAIL -->
-<section id="services-detail">
-  <div class="section-label">Portfólio de Serviços</div>
-  <h2 class="section-title">Soluções <span class="accent">completas</span></h2>
-  <p class="section-sub">Cada serviço é entregue com qualidade premium, ética e comprometimento total com seu resultado.</p>
-
-  <div class="svc-tabs" style="width: 100%;">
-    <button class="svc-tab active" onclick="showTab('dev')">Desenvolvimento</button>
-    <button class="svc-tab" onclick="showTab('ti')">TI &amp; Infraestrutura</button>
-    <button class="svc-tab" onclick="showTab('ai')">Inteligência Artificial</button>
-    <button class="svc-tab" onclick="showTab('osint')">Investigação Digital</button>
-  </div>
-
-  <div class="svc-panel active" id="tab-dev">
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-building"></i></div><div class="svc-item-title">Sites Institucionais</div><div class="svc-item-desc">Presença digital profissional para sua empresa com design moderno e otimizado.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-cogs"></i></div><div class="svc-item-title">Sistemas Empresariais</div><div class="svc-item-desc">Sistemas personalizados para gestão, controle e automação dos processos do seu negócio.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-chart-bar"></i></div><div class="svc-item-title">Dashboards</div><div class="svc-item-desc">Painéis de controle visuais e intuitivos para monitoramento em tempo real.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-rocket"></i></div><div class="svc-item-title">Landing Pages</div><div class="svc-item-desc">Páginas de alta conversão com copy estratégico e design que vende.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-bolt"></i></div><div class="svc-item-title">Automações Web</div><div class="svc-item-desc">Integração de APIs, automação de fluxos e conexão entre sistemas.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-mobile-alt"></i></div><div class="svc-item-title">Design Responsivo</div><div class="svc-item-desc">Sites e sistemas que funcionam perfeitamente em qualquer dispositivo.</div></div>
-  </div>
-
-  <div class="svc-panel" id="tab-ti">
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-tools"></i></div><div class="svc-item-title">Manutenção de Equipamentos</div><div class="svc-item-desc">Conserto, limpeza e upgrades de computadores, notebooks e servidores.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-desktop"></i></div><div class="svc-item-title">Suporte Remoto</div><div class="svc-item-desc">Atendimento remoto ágil para resolver problemas sem precisar sair de casa.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-network-wired"></i></div><div class="svc-item-title">Redes e Wi-Fi</div><div class="svc-item-desc">Configuração, expansão e otimização de redes corporativas e domésticas.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-server"></i></div><div class="svc-item-title">Configuração de Servidores</div><div class="svc-item-desc">Instalação e gestão de servidores físicos e em nuvem.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-shield-alt"></i></div><div class="svc-item-title">Segurança Digital</div><div class="svc-item-desc">Proteção de dados, antivírus corporativo, firewalls e backup seguro.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-sync-alt"></i></div><div class="svc-item-title">Backup e Recuperação</div><div class="svc-item-desc">Estratégias de backup e recuperação de dados para sua tranquilidade.</div></div>
-  </div>
-
-  <div class="svc-panel" id="tab-ai">
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-robot"></i></div><div class="svc-item-title">Automações com IA</div><div class="svc-item-desc">Fluxos automatizados usando Inteligência Artificial para reduzir trabalho manual.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-comment-dots"></i></div><div class="svc-item-title">Chatbots Inteligentes</div><div class="svc-item-desc">Atendimento automático 24h com IA treinada no contexto do seu negócio.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-chalkboard-teacher"></i></div><div class="svc-item-title">Treinamento de Equipes</div><div class="svc-item-desc">Imersões e treinamentos em IA para municípios, empresas e profissionais.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-briefcase"></i></div><div class="svc-item-title">IA para Empresas</div><div class="svc-item-desc">Implementação de soluções de IA customizadas para aumentar produtividade.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-tachometer-alt"></i></div><div class="svc-item-title">Produtividade com IA</div><div class="svc-item-desc">Ferramentas e fluxos para você e sua equipe produzirem mais em menos tempo.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-microscope"></i></div><div class="svc-item-title">Análise de Dados com IA</div><div class="svc-item-desc">Insights inteligentes a partir dos dados do seu negócio com modelos de IA.</div></div>
-  </div>
-
-  <div class="svc-panel" id="tab-osint">
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-eye"></i></div><div class="svc-item-title">Investigação OSINT</div><div class="svc-item-desc">Coleta e análise de informações públicas com metodologia profissional e ética.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-map-marker-alt"></i></div><div class="svc-item-title">Localização de Pessoas</div><div class="svc-item-desc">Localização de pessoas desaparecidas e análise de paradeiro com responsabilidade.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-file-alt"></i></div><div class="svc-item-title">Análise de Informações Públicas</div><div class="svc-item-desc">Pesquisa em fontes abertas, registros públicos e bases de dados legais.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-heart"></i></div><div class="svc-item-title">Apoio Familiar</div><div class="svc-item-desc">Suporte ético e humanizado para famílias em busca de entes desaparecidos.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-search"></i></div><div class="svc-item-title">Análise Digital</div><div class="svc-item-desc">Verificação de perfis, análise de pegadas digitais e presença online.</div></div>
-    <div class="svc-item"><div class="svc-item-icon"><i class="fas fa-user-secret"></i></div><div class="svc-item-title">Inteligência Competitiva</div><div class="svc-item-desc">Monitoramento de mercado e concorrência com dados públicos e legais.</div></div>
-  </div>
-
-  <div class="ethics-notice">
-    <i class="fas fa-balance-scale"></i>
-    <span><strong style="color:var(--white)">Compromisso Ético:</strong> Todos os procedimentos de investigação digital seguem rigorosamente os princípios éticos e legais vigentes no Brasil. Nenhuma atividade ilegal é realizada ou incentivada.</span>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- AI SECTION -->
-<section id="ai-section">
-  <div class="ai-bg"></div>
-  <div class="ai-grid">
-    <div>
-      <div class="section-label">IA Aplicada</div>
-      <h2 class="section-title">Inteligência Artificial que <span class="accent">transforma negócios</span></h2>
-      <p style="color:var(--gray);font-size:0.95rem;line-height:1.8;margin-bottom:28px;">
-        Utilizamos as tecnologias de IA mais avançadas do mercado para criar soluções que realmente funcionam — não apenas conceitos, mas resultados tangíveis para sua empresa ou município.
-      </p>
-      <p style="color:var(--gray);font-size:0.95rem;line-height:1.8;margin-bottom:36px;">
-        Já realizamos imersões e treinamentos em IA para municípios da Bahia, capacitando equipes públicas e privadas para a era da automação inteligente.
-      </p>
-      <a href="https://wa.me/5575992387468" class="btn-primary" target="_blank">
-        <i class="fas fa-brain"></i> Quero IA na minha empresa
-      </a>
-    </div>
-    <div class="ai-cards fade-up">
-      <div class="ai-card">
-        <div class="ai-card-icon"><i class="fas fa-robot"></i></div>
-        <div class="ai-card-title">ChatBots GPT</div>
-        <div class="ai-card-desc">Atendimento automatizado com IA generativa treinada no seu negócio.</div>
-      </div>
-      <div class="ai-card">
-        <div class="ai-card-icon"><i class="fas fa-flow-chart" style="font-family:sans-serif">⚡</div>
-        <div class="ai-card-title">Automações N8N</div>
-        <div class="ai-card-desc">Fluxos de trabalho automáticos que eliminam tarefas repetitivas.</div>
-      </div>
-      <div class="ai-card">
-        <div class="ai-card-icon"><i class="fas fa-chalkboard"></i></div>
-        <div class="ai-card-title">Imersões IA</div>
-        <div class="ai-card-desc">Treinamentos presenciais e online para equipes e municípios.</div>
-      </div>
-      <div class="ai-card">
-        <div class="ai-card-icon"><i class="fas fa-chart-line"></i></div>
-        <div class="ai-card-title">IA Analítica</div>
-        <div class="ai-card-desc">Análise preditiva e insights automatizados para decisões melhores.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- COURSES -->
-<section id="courses">
-  <div class="section-label">Educação Digital</div>
-  <h2 class="section-title">Aprenda com quem <span class="accent">faz na prática</span></h2>
-  <p class="section-sub">Aulas particulares e cursos moldados ao seu ritmo e objetivo.</p>
-
-  <div class="courses-grid">
-    <div class="course-card fade-up">
-      <div class="course-icon"><i class="fas fa-computer-mouse"></i></div>
-      <div class="course-title">Informática Básica</div>
-      <div class="course-desc">Do zero ao produtivo. Aprenda a usar o computador com segurança e confiança.</div>
-      <button class="course-btn" onclick="openModal('📚','Informática Básica','Aulas do zero: mouse, teclado, sistema operacional, arquivos, internet. Aprenda no seu ritmo com suporte total.')">
-        <i class="fab fa-whatsapp"></i> Inscrever-se
-      </button>
-    </div>
-    <div class="course-card fade-up">
-      <div class="course-icon"><i class="fas fa-brain"></i></div>
-      <div class="course-title">IA para Iniciantes</div>
-      <div class="course-desc">Descubra como a Inteligência Artificial pode turbinar sua produtividade e carreira.</div>
-      <button class="course-btn" onclick="openModal('🤖','IA para Iniciantes','Aprenda a usar ChatGPT, Gemini, Copilot e ferramentas de IA para trabalhar mais rápido e melhor. Sem precisar programar.')">
-        <i class="fab fa-whatsapp"></i> Inscrever-se
-      </button>
-    </div>
-    <div class="course-card fade-up">
-      <div class="course-icon"><i class="fas fa-file-excel"></i></div>
-      <div class="course-title">Word e Excel</div>
-      <div class="course-desc">Domínio total das ferramentas mais usadas no mercado de trabalho atual.</div>
-      <button class="course-btn" onclick="openModal('📊','Word e Excel','Do básico ao avançado: fórmulas, tabelas, formatação, gráficos, relatórios. Aulas práticas com projetos reais.')">
-        <i class="fab fa-whatsapp"></i> Inscrever-se
-      </button>
-    </div>
-    <div class="course-card fade-up">
-      <div class="course-icon"><i class="fas fa-shield-alt"></i></div>
-      <div class="course-title">Segurança Online</div>
-      <div class="course-desc">Proteja seus dados, senhas e privacidade no mundo digital com técnicas atualizadas.</div>
-      <button class="course-btn" onclick="openModal('🔒','Segurança Online','Como se proteger de golpes, phishing, hackers e vazamentos. Ferramentas e hábitos para navegar com segurança.')">
-        <i class="fab fa-whatsapp"></i> Inscrever-se
-      </button>
-    </div>
-    <div class="course-card fade-up">
-      <div class="course-icon"><i class="fas fa-globe"></i></div>
-      <div class="course-title">Internet e Redes Sociais</div>
-      <div class="course-desc">Use a internet a seu favor: pesquisa eficiente, redes sociais e presença digital.</div>
-      <button class="course-btn" onclick="openModal('🌐','Internet e Redes Sociais','Navegação segura, redes sociais para profissionais, pesquisa avançada e presença digital positiva.')">
-        <i class="fab fa-whatsapp"></i> Inscrever-se
-      </button>
-    </div>
-    <div class="course-card fade-up">
-      <div class="course-icon"><i class="fas fa-tachometer-alt"></i></div>
-      <div class="course-title">Produtividade Digital</div>
-      <div class="course-desc">Ferramentas, hábitos e técnicas para produzir mais em menos tempo com tecnologia.</div>
-      <button class="course-btn" onclick="openModal('⚡','Produtividade Digital','Google Drive, Notion, automações simples, organização digital e ferramentas de IA para produtividade diária.')">
-        <i class="fab fa-whatsapp"></i> Inscrever-se
-      </button>
-    </div>
-    <div class="course-card fade-up">
-      <div class="course-icon"><i class="fas fa-user-graduate"></i></div>
-      <div class="course-title">Aulas Particulares</div>
-      <div class="course-desc">Aulas personalizadas no seu ritmo, no seu tema, na sua disponibilidade.</div>
-      <button class="course-btn" onclick="openModal('🎓','Aulas Particulares','Escolha o tema, o horário e o formato. Presencial em Bahia ou online para todo o Brasil. 100% adaptado a você.')">
-        <i class="fab fa-whatsapp"></i> Inscrever-se
-      </button>
-    </div>
-    <div class="course-card fade-up">
-      <div class="course-icon"><i class="fas fa-city"></i></div>
-      <div class="course-title">IA para Municípios</div>
-      <div class="course-desc">Imersões especiais em IA para gestores públicos e equipes municipais da Bahia.</div>
-      <button class="course-btn" onclick="openModal('🏛️','IA para Municípios','Treinamentos presenciais em Inteligência Artificial para servidores e gestores públicos. Transforme a gestão municipal com tecnologia.')">
-        <i class="fab fa-whatsapp"></i> Solicitar
-      </button>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-
-<div class="divider"></div>
-
-<!-- TESTIMONIALS 
-<section id="testimonials">
-  <div class="section-label">Depoimentos</div>
-  <h2 class="section-title">O que dizem os <span class="accent">clientes</span></h2>
-  <p class="section-sub">Resultados reais de pessoas e empresas que confiaram na nossa tecnologia.</p>
-
-  <div class="testi-grid">
-    <div class="testi-card fade-up">
-      <div class="stars">★★★★★</div>
-      <div class="testi-quote">"</div>
-      <div class="testi-text">O Diogo transformou completamente nossa clínica. O sistema que ele desenvolveu reduziu o tempo de atendimento em 40%. Profissionalismo impecável e suporte sempre disponível.</div>
-      <div class="testi-author">
-        <div class="testi-avatar">DS</div>
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="mono">(01) Serviços</span>
         <div>
-          <div class="testi-name">Dra. Silvana</div>
-          <div class="testi-role">// Clínica Médica · Bahia</div>
+          <h2>Quatro frentes.<br><span class="serif">Um</span> responsável.</h2>
+          <p>Do site ao servidor, do atendimento automatizado ao suporte do dia a dia.</p>
         </div>
       </div>
-    </div>
-    <div class="testi-card fade-up">
-      <div class="stars">★★★★★</div>
-      <div class="testi-quote">"</div>
-      <div class="testi-text">A imersão em IA que o Diogo realizou para nossa equipe municipal foi reveladora. Hoje usamos inteligência artificial no dia a dia da gestão pública com muito mais eficiência.</div>
-      <div class="testi-author">
-        <div class="testi-avatar">MR</div>
-        <div>
-          <div class="testi-name">Marcos Rodrigues</div>
-          <div class="testi-role">// Secretário Municipal · Bahia</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card fade-up">
-      <div class="stars">★★★★★</div>
-      <div class="testi-quote">"</div>
-      <div class="testi-text">Precisava localizar um familiar há anos desaparecido. Com o trabalho de investigação digital do Diogo, encontramos informações valiosas em poucos dias. Muito grato pela humanidade e profissionalismo.</div>
-      <div class="testi-author">
-        <div class="testi-avatar">CL</div>
-        <div>
-          <div class="testi-name">Carlos Lima</div>
-          <div class="testi-role">// Cliente Particular</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card fade-up">
-      <div class="stars">★★★★★</div>
-      <div class="testi-quote">"</div>
-      <div class="testi-text">O site que ele desenvolveu para nossa empresa aumentou em 3x os contatos mensais. Design moderno, carregamento rápido e resultado real. Super recomendo!</div>
-      <div class="testi-author">
-        <div class="testi-avatar">AP</div>
-        <div>
-          <div class="testi-name">Ana Paula</div>
-          <div class="testi-role">// Empresária · Feira de Santana</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card fade-up">
-      <div class="stars">★★★★★</div>
-      <div class="testi-quote">"</div>
-      <div class="testi-text">As aulas de informática do Diogo me deram confiança pra usar o computador no trabalho. Aprendi Word, Excel e internet em poucas semanas. Didática perfeita para iniciantes!</div>
-      <div class="testi-author">
-        <div class="testi-avatar">RM</div>
-        <div>
-          <div class="testi-name">Rosa Maria</div>
-          <div class="testi-role">// Aluna Particular · 58 anos</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card fade-up">
-      <div class="stars">★★★★★</div>
-      <div class="testi-quote">"</div>
-      <div class="testi-text">Nossa infraestrutura de rede estava caótica. O Diogo reorganizou tudo, implementou segurança e agora não temos mais quedas. Trabalho excepcional e entrega no prazo.</div>
-      <div class="testi-author">
-        <div class="testi-avatar">JF</div>
-        <div>
-          <div class="testi-name">João Ferreira</div>
-          <div class="testi-role">// Diretor de TI · Hospital</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<div class="divider"></div>
--->
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-label">Entre em Contato</div>
-  <h2 class="section-title">Vamos trabalhar <span class="accent">juntos?</span></h2>
-
-  <div class="contact-grid">
-    <div class="contact-info">
-      <p style="color:var(--gray);font-size:1rem;line-height:1.8;margin-bottom:10px;">
-        Pronto para transformar sua empresa ou resolver seu desafio tecnológico? Entre em contato agora mesmo. Atendemos em toda a Bahia e de forma remota para todo o Brasil.
-      </p>
-      <div class="contact-links">
-        <a href="https://wa.me/5575992387468" class="contact-link" target="_blank">
-          <div class="contact-link-icon"><i class="fab fa-whatsapp"></i></div>
-          <div class="contact-link-text">
-            <div class="contact-link-label">// WhatsApp</div>
-            <div class="contact-link-val">(75) 99238-7468</div>
-          </div>
-          <i class="fas fa-arrow-right" style="margin-left:auto;color:var(--gray);"></i>
-        </a>
-        <a href="https://instagram.com/codingtech_ti" class="contact-link" target="_blank">
-          <div class="contact-link-icon"><i class="fab fa-instagram"></i></div>
-          <div class="contact-link-text">
-            <div class="contact-link-label">// Instagram</div>
-            <div class="contact-link-val">@codingtech_ti/div>
-          </div>
-          <i class="fas fa-arrow-right" style="margin-left:auto;color:var(--gray);"></i>
-        </a>
-        <a href="mailto:contato@codingtech.com.br" class="contact-link">
-          <div class="contact-link-icon"><i class="fas fa-envelope"></i></div>
-          <div class="contact-link-text">
-            <div class="contact-link-label">// E-mail</div>
-            <div class="contact-link-val">codingtechbr#gmail.com</div>
-          </div>
-          <i class="fas fa-arrow-right" style="margin-left:auto;color:var(--gray);"></i>
-        </a>
-        <div class="contact-link" style="cursor:default;">
-          <div class="contact-link-icon"><i class="fas fa-map-marker-alt"></i></div>
-          <div class="contact-link-text">
-            <div class="contact-link-label">// Localização</div>
-            <div class="contact-link-val">Antas-Bahia, Brasil — Atendimento remoto nacional</div>
-          </div>
+      <div class="services rv">
+        <div class="svc">
+          <div class="svc-row"><span class="mono">01</span><h3>Sistemas &amp; Sites</h3><p class="desc">Software sob medida para organizar processos e posicionar sua marca.</p><span class="plus"></span></div>
+          <div class="svc-body"><ul><li>Sistemas de gestão e controle internos</li><li>Dashboards e painéis de indicadores</li><li>Sites institucionais e landing pages</li><li>Integrações entre sistemas e APIs</li></ul></div>
+        </div>
+        <div class="svc">
+          <div class="svc-row"><span class="mono">02</span><h3>Inteligência Artificial</h3><p class="desc">IA com objetivo claro: menos trabalho manual, atendimento melhor.</p><span class="plus"></span></div>
+          <div class="svc-body"><ul><li>Assistentes de atendimento no WhatsApp e no site</li><li>Automação de fluxos com n8n</li><li>Análise de dados e relatórios automáticos</li><li>Capacitação de equipes públicas e privadas</li></ul></div>
+        </div>
+        <div class="svc">
+          <div class="svc-row"><span class="mono">03</span><h3>Suporte &amp; Infraestrutura</h3><p class="desc">Ambiente estável e seguro para a operação não parar.</p><span class="plus"></span></div>
+          <div class="svc-body"><ul><li>Suporte técnico contínuo, presencial ou remoto</li><li>Redes, servidores e backup</li><li>Segurança da informação e controle de acesso</li><li>Manutenção preventiva e corretiva</li></ul></div>
+        </div>
+        <div class="svc">
+          <div class="svc-row"><span class="mono">04</span><h3>Inteligência Digital</h3><p class="desc">Pesquisa e análise em fontes abertas (OSINT) para apoiar decisões.</p><span class="plus"></span></div>
+          <div class="svc-body"><ul><li>Levantamento e verificação de informações</li><li>Due diligence de empresas e parceiros</li><li>Apoio na localização de pessoas desaparecidas</li><li>Relatórios técnicos documentados</li></ul><p class="note">Atuação restrita a fontes abertas, em conformidade com a LGPD e a legislação brasileira.</p></div>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="contact-form fade-up">
-      <div class="form-group">
-        <label class="form-label">// Seu Nome</label>
-        <input type="text" class="form-input" placeholder="Como posso te chamar?">
+  <!-- NÚMEROS -->
+  <section class="numbers">
+    <div class="wrap">
+      <div class="grid">
+        <div class="num rv"><strong data-count="150">150<sup>+</sup></strong><span>projetos entregues</span></div>
+        <div class="num rv"><strong data-count="4">4<sup>+</sup></strong><span>anos de experiência prática</span></div>
+        <div class="num rv"><strong data-count="10">10<sup>+</sup></strong><span>municípios atendidos na Bahia</span></div>
       </div>
-      <div class="form-group">
-        <label class="form-label">// WhatsApp / E-mail</label>
-        <input type="text" class="form-input" placeholder="Seu contato para retorno">
-      </div>
-      <div class="form-group">
-        <label class="form-label">// Serviço de Interesse</label>
-        <input type="text" class="form-input" placeholder="Ex: Desenvolvimento de sistema, IA, Investigação...">
-      </div>
-      <div class="form-group">
-        <label class="form-label">// Mensagem</label>
-        <textarea class="form-textarea" placeholder="Descreva brevemente o que você precisa..."></textarea>
-      </div>
-      <a href="https://wa.me/5575992387468" class="btn-primary" target="_blank" style="width:100%;justify-content:center;">
-        <i class="fab fa-whatsapp"></i> Enviar via WhatsApp
-      </a>
+      <p class="quote rv">“Tecnologia boa é a que <span class="serif">ninguém percebe</span> — porque simplesmente funciona.”</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a href="#hero" class="logo">
-        <div class="logo-icon">C</div>
-        CodingTech
-      </a>
-      <p class="footer-desc">
-        Tecnologia, Inteligência Artificial e Investigação Digital aplicadas para transformar empresas e vidas. Bahia, Brasil.
-      </p>
+  <!-- PROCESSO -->
+  <section id="processo">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="mono">(02) Processo</span>
+        <div><h2>Simples.<br><span class="serif">Transparente.</span></h2></div>
+      </div>
+      <div class="steps rv">
+        <div class="step"><span class="n">i.</span><h3>Diagnóstico</h3><p>Uma conversa para entender o problema, o contexto e o que precisa ser resolvido.</p></div>
+        <div class="step"><span class="n">ii.</span><h3>Proposta</h3><p>Escopo, prazo e investimento definidos por escrito. Sem surpresas.</p></div>
+        <div class="step"><span class="n">iii.</span><h3>Execução</h3><p>Entregas parciais e acompanhamento direto até tudo estar funcionando.</p></div>
+        <div class="step"><span class="n">iv.</span><h3>Suporte</h3><p>Treinamento da equipe e acompanhamento depois da entrega.</p></div>
+      </div>
     </div>
-    <div class="footer-col">
-      <h4>Serviços</h4>
-      <ul>
-        <li><a href="#services-detail">Desenvolvimento Web</a></li>
-        <li><a href="#services-detail">Sistemas</a></li>
-        <li><a href="#services-detail">Inteligência Artificial</a></li>
-        <li><a href="#services-detail">Investigação Digital</a></li>
-        <li><a href="#services-detail">Suporte TI</a></li>
-      </ul>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" style="padding-top:0">
+    <div class="wrap about">
+      <div class="portrait rv">
+        <span class="mono" style="color:#AAA">(03) Sobre</span>
+        <div class="big" aria-hidden="true">DS</div>
+        <div class="who"><strong>Diogo Souza</strong><span>Fundador, CodingTech</span></div>
+      </div>
+      <div class="about-text rv">
+        <span class="mono">Trajetória</span>
+        <h2>Formado na prática — dentro de clínicas, hospitais e <span class="serif">prefeituras</span>.</h2>
+        <p>Mais de oito anos resolvendo problemas reais de tecnologia. Comecei no suporte técnico e hoje desenvolvo sistemas, implanto inteligência artificial e conduzo capacitações para equipes municipais na Bahia.</p>
+        <ol class="tl">
+          <li><span class="mono">Início</span><div><h3>Suporte e infraestrutura</h3><p>Manutenção, redes e atendimento em clínicas, hospitais e órgãos públicos.</p></div></li>
+          <li><span class="mono">Evolução</span><div><h3>Sistemas e web</h3><p>Sistemas internos, dashboards e sites com foco em resultado.</p></div></li>
+          <li><span class="mono">IA</span><div><h3>Inteligência artificial e automação</h3><p>Assistentes de atendimento, automações e imersões em IA para municípios.</p></div></li>
+          <li><span class="mono">Hoje</span><div><h3>Fundador da CodingTech</h3><p>Soluções completas para empresas, profissionais e o setor público.</p></div></li>
+        </ol>
+        <dl class="facts">
+          <div><dt class="mono">Base</dt><dd>Antas, BA</dd></div>
+          <div><dt class="mono">Atendimento</dt><dd>Bahia + remoto</dd></div>
+          <div><dt class="mono">Foco</dt><dd>Saúde e setor público</dd></div>
+        </dl>
+      </div>
     </div>
-    <div class="footer-col">
-      <h4>Cursos</h4>
-      <ul>
-        <li><a href="#courses">Informática Básica</a></li>
-        <li><a href="#courses">IA para Iniciantes</a></li>
-        <li><a href="#courses">Word e Excel</a></li>
-        <li><a href="#courses">Segurança Online</a></li>
-        <li><a href="#courses">Aulas Particulares</a></li>
-      </ul>
+  </section>
+
+  <!-- PORTFÓLIO (preenchido pelo painel /admin) -->
+  <section id="portfolio" hidden>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="mono">(04) Portfólio</span>
+        <div>
+          <h2>Trabalhos <span class="serif">recentes</span>.</h2>
+          <p>Uma seleção de projetos entregues para clientes.</p>
+        </div>
+      </div>
+      <div class="pf-grid" id="pfGrid"></div>
     </div>
-    <div class="footer-col">
-      <h4>Contato</h4>
-      <ul>
-        <li><a href="https://wa.me/5575992387468" target="_blank">WhatsApp</a></li>
-        <li><a href="https://instagram.com/codingtech_tih" target="_blank">Instagram</a></li>
-        <li><a href="mailto:contato@codingtech.com.br">E-mail</a></li>
-        <li><a href="#portfolio">Portfólio</a></li>
-        <li><a href="#testimonials">Depoimentos</a></li>
-      </ul>
+  </section>
+
+  <!-- TREINAMENTOS -->
+  <section class="training" id="treinamentos">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="mono">(05) Treinamentos</span>
+        <div>
+          <h2>Aprender com <span class="serif">quem faz</span>.</h2>
+          <p>Aulas individuais, turmas e programas para equipes de empresas e prefeituras.</p>
+        </div>
+      </div>
+      <div class="courses rv">
+        <a class="course" href="#contato" data-interest="Treinamento: IA para o setor público"><span class="tag mono">Equipes e gestores</span><svg class="go"><use href="#i-arrow"/></svg><h3>IA para o setor público</h3><p>Imersões para gestores e servidores aplicarem IA na administração.</p></a>
+        <a class="course" href="#contato" data-interest="Treinamento: IA para produtividade"><span class="tag mono">Profissionais</span><svg class="go"><use href="#i-arrow"/></svg><h3>IA para produtividade</h3><p>Ferramentas de IA para escrever, analisar e organizar o trabalho.</p></a>
+        <a class="course" href="#contato" data-interest="Treinamento: Word e Excel"><span class="tag mono">Escritório</span><svg class="go"><use href="#i-arrow"/></svg><h3>Word e Excel</h3><p>Do essencial ao avançado nas ferramentas mais exigidas.</p></a>
+        <a class="course" href="#contato" data-interest="Treinamento: Informática básica"><span class="tag mono">Iniciantes</span><svg class="go"><use href="#i-arrow"/></svg><h3>Informática básica</h3><p>Computador, internet e e-mail com segurança e autonomia.</p></a>
+        <a class="course" href="#contato" data-interest="Treinamento: Segurança digital"><span class="tag mono">Todos</span><svg class="go"><use href="#i-arrow"/></svg><h3>Segurança digital</h3><p>Proteção de senhas, dados e contas contra golpes.</p></a>
+        <a class="course" href="#contato" data-interest="Treinamento: Aulas particulares"><span class="tag mono">Sob medida</span><svg class="go"><use href="#i-arrow"/></svg><h3>Aulas particulares</h3><p>Conteúdo, horário e formato de acordo com o seu objetivo.</p></a>
+      </div>
     </div>
-  </div>
-  <div class="footer-bottom">
-    <div class="footer-bottom-text">
-      © 2025 CodingTech · Diogo Souza · Todos os direitos reservados
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contact" id="contato">
+    <div class="wrap">
+      <span class="mono">(06) Contato</span>
+      <h2 class="rv">Vamos<br><span class="serif">conversar.</span></h2>
+      <div class="contact-grid">
+        <div class="rv">
+          <a class="big-link" href="https://wa.me/5575992387468" target="_blank" rel="noopener"><small>WhatsApp</small>(75) 99238-7468</a>
+          <a class="big-link" href="mailto:codingtechbr@gmail.com"><small>E-mail</small>codingtechbr@gmail.com</a>
+          <a class="big-link" href="https://instagram.com/codingtech_ti" target="_blank" rel="noopener"><small>Instagram</small>@codingtech_ti</a>
+          <div class="big-link"><small>Local</small>Antas, BA · remoto no Brasil</div>
+        </div>
+        <form id="form" class="rv">
+          <div class="field"><label class="mono" for="f-nome">Seu nome</label><input id="f-nome" name="nome" required autocomplete="name" placeholder="Como posso te chamar?"></div>
+          <div class="field"><label class="mono" for="f-emp">Empresa ou órgão</label><input id="f-emp" name="empresa" autocomplete="organization" placeholder="Opcional"></div>
+          <div class="field"><label class="mono" for="servico">Assunto</label>
+            <select id="servico" name="servico">
+              <option>Sistemas e sites</option>
+              <option>Inteligência artificial e automação</option>
+              <option>Suporte em TI e infraestrutura</option>
+              <option>Inteligência digital (OSINT)</option>
+              <option>Treinamento: IA para o setor público</option>
+              <option>Treinamento: IA para produtividade</option>
+              <option>Treinamento: Word e Excel</option>
+              <option>Treinamento: Informática básica</option>
+              <option>Treinamento: Segurança digital</option>
+              <option>Treinamento: Aulas particulares</option>
+              <option>Outro assunto</option>
+            </select>
+          </div>
+          <div class="field"><label class="mono" for="f-msg">Mensagem</label><textarea id="f-msg" name="mensagem" required placeholder="Conte o que você precisa"></textarea></div>
+          <button class="btn inv" type="submit"><svg><use href="#i-wa"/></svg> Enviar pelo WhatsApp <svg><use href="#i-arrow"/></svg></button>
+        </form>
+      </div>
+
+      <footer>
+        <span>© <span id="ano">2026</span> CodingTech · Diogo Souza</span>
+        <a href="#topo">Voltar ao topo ↑</a>
+      </footer>
+      <div class="wordmark" aria-hidden="true">CODINGTECH</div>
     </div>
-    <div class="footer-social">
-      <a href="https://wa.me/5575992387468" class="social-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
-      <a href="https://instagram.com/codingtech_tih" class="social-btn" target="_blank"><i class="fab fa-instagram"></i></a>
-      <a href="mailto:contato@codingtech.com.br" class="social-btn"><i class="fas fa-envelope"></i></a>
-      <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
-    </div>
-  </div>
-</footer>
+  </section>
+</main>
+
+<a class="wa" href="https://wa.me/5575992387468" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
 <script>
-// CURSOR
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursorRing');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{
-  mx=e.clientX; my=e.clientY;
-  cursor.style.left=mx-6+'px'; cursor.style.top=my-6+'px';
-});
-function animRing(){
-  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
-  ring.style.left=rx-20+'px'; ring.style.top=ry-20+'px';
-  requestAnimationFrame(animRing);
-}
-animRing();
-document.querySelectorAll('a,button,.service-card,.course-card,.portfolio-item,.testi-card,.contact-link').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{
-    cursor.style.transform='scale(2)';
-    ring.style.transform='scale(1.5)';
-    ring.style.borderColor='rgba(0,212,255,0.8)';
-  });
-  el.addEventListener('mouseleave',()=>{
-    cursor.style.transform='scale(1)';
-    ring.style.transform='scale(1)';
-    ring.style.borderColor='rgba(0,212,255,0.5)';
-  });
-});
+  // Animação de entrada do título
+  requestAnimationFrame(() => setTimeout(() => document.body.classList.add('loaded'), 80));
 
-// PARTICLES
-const canvas=document.getElementById('particles');
-const ctx=canvas.getContext('2d');
-let W,H,pts=[];
-function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
-resize();window.addEventListener('resize',()=>{resize();initPts();});
-function initPts(){
-  pts=[];
-  const n=Math.floor(W*H/14000);
-  for(let i=0;i<n;i++) pts.push({
-    x:Math.random()*W,y:Math.random()*H,
-    vx:(Math.random()-.5)*0.3,vy:(Math.random()-.5)*0.3,
-    r:Math.random()*1.5+0.5,
-    op:Math.random()*0.5+0.1
+  // Relógio local (horário da Bahia)
+  const clock = document.getElementById('clock');
+  const tick = () => clock.textContent = new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', timeZone:'America/Bahia'});
+  tick(); setInterval(tick, 15000);
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // Menu mobile
+  const menuBtn = document.getElementById('menuBtn'), mm = document.getElementById('mobileMenu');
+  const header = document.querySelector('header');
+  const toggleMenu = (open) => { mm.classList.toggle('open', open); header.classList.toggle('menu-open', open); menuBtn.textContent = open ? 'Fechar' : 'Menu'; menuBtn.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
+  menuBtn.addEventListener('click', () => toggleMenu(!mm.classList.contains('open')));
+  mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+  // Serviços: abre/fecha ao clicar
+  document.querySelectorAll('.svc').forEach(s => s.addEventListener('click', () => {
+    const was = s.classList.contains('open');
+    document.querySelectorAll('.svc.open').forEach(o => o.classList.remove('open'));
+    if (!was) s.classList.add('open');
+  }));
+
+  // Reveal ao rolar — o conteúdo nunca fica escondido se algo falhar
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.12}) : null;
+  document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  setTimeout(() => document.querySelectorAll('.rv').forEach(el => el.classList.add('in')), 4000);
+
+  // Contadores (começam já com o valor final no HTML)
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && io) {
+    const co = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      co.unobserve(e.target);
+      const el = e.target, end = +el.dataset.count, t0 = performance.now();
+      const step = t => { const p = Math.min((t - t0) / 1400, 1); el.firstChild.nodeValue = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), {threshold:.5});
+    document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+  }
+
+  // Treinamentos: efeito de preenchimento a partir do mouse + pré-seleciona assunto
+  document.querySelectorAll('.course').forEach(c => {
+    c.addEventListener('mouseenter', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px'); });
+    c.addEventListener('click', () => document.getElementById('servico').value = c.dataset.interest);
   });
-}
-initPts();
-function drawPts(){
-  ctx.clearRect(0,0,W,H);
-  pts.forEach(p=>{
-    p.x+=p.vx;p.y+=p.vy;
-    if(p.x<0)p.x=W;if(p.x>W)p.x=0;
-    if(p.y<0)p.y=H;if(p.y>H)p.y=0;
-    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(0,212,255,${p.op})`;ctx.fill();
-  });
-  pts.forEach((a,i)=>{
-    pts.slice(i+1).forEach(b=>{
-      const d=Math.hypot(a.x-b.x,a.y-b.y);
-      if(d<120){
-        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-        ctx.strokeStyle=`rgba(0,212,255,${0.06*(1-d/120)})`;
-        ctx.lineWidth=0.5;ctx.stroke();
-      }
+
+  // Menu do topo: fica preto sobre seções pretas e branco sobre as claras
+  const darkSections = () => document.querySelectorAll('.marquee,.numbers,.contact');
+  const paintHeader = () => {
+    const y = header.offsetHeight / 2;
+    let dark = false;
+    darkSections().forEach(s => { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom >= y) dark = true; });
+    header.classList.toggle('dark', dark);
+    header.classList.toggle('scrolled', scrollY > 10);
+  };
+  addEventListener('scroll', paintHeader, {passive:true}); addEventListener('resize', paintHeader); paintHeader();
+
+  // Nome gigante do rodapé sempre cabe na largura da tela
+  const wm = document.querySelector('.wordmark');
+  const fitWordmark = () => { wm.style.fontSize = '100px'; const w = wm.parentElement.clientWidth - parseFloat(getComputedStyle(wm.parentElement).paddingLeft) * 2; wm.style.fontSize = Math.min(250, 100 * w / wm.getBoundingClientRect().width) + 'px'; };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitWordmark); addEventListener('resize', fitWordmark);
+
+  // Cursor que inverte as cores
+  const cur = document.getElementById('cursor');
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
+    let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+    addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; });
+    (function loop(){ cx += (x - cx) * .2; cy += (y - cy) * .2; cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
+    document.querySelectorAll('a,button,.svc,select,input,textarea').forEach(el => {
+      el.addEventListener('mouseenter', () => cur.classList.add('big'));
+      el.addEventListener('mouseleave', () => cur.classList.remove('big'));
     });
+  }
+
+  // Formulário → WhatsApp com a mensagem pronta
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const texto = [
+      `Olá, Diogo! Meu nome é ${f.get('nome')}` + (f.get('empresa') ? ` (${f.get('empresa')})` : '') + '.',
+      `Assunto: ${f.get('servico')}`,
+      '',
+      f.get('mensagem')
+    ].join('\n');
+    window.open('https://wa.me/5575992387468?text=' + encodeURIComponent(texto), '_blank', 'noopener');
   });
-  requestAnimationFrame(drawPts);
-}
-drawPts();
+</script>
 
-// NAV SCROLL
-window.addEventListener('scroll',()=>{
-  const n=document.getElementById('navbar');
-  n.classList.toggle('scrolled',window.scrollY>50);
-});
+<!-- Portfólio: lê os projetos cadastrados no painel /admin -->
+<script type="module">
+  import { firebaseConfig, isConfigured } from './firebase-config.js';
+  const grid = document.getElementById('pfGrid');
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 
-// MOBILE MENU
-function openMobileMenu(){document.getElementById('mobileMenu').classList.add('open');}
-function closeMobileMenu(){document.getElementById('mobileMenu').classList.remove('open');}
-
-// SERVICE TABS
-function showTab(id){
-  document.querySelectorAll('.svc-panel').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.svc-tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('tab-'+id).classList.add('active');
-  event.target.classList.add('active');
-}
-
-// PORTFOLIO FILTER
-function filterPortfolio(cat,btn){
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.portfolio-item').forEach(item=>{
-    const show=cat==='all'||item.dataset.cat===cat;
-    item.style.display=show?'block':'none';
-    if(show){item.style.opacity='0';item.style.transform='scale(0.9)';
-      setTimeout(()=>{item.style.transition='all 0.4s';item.style.opacity='1';item.style.transform='scale(1)';},50);}
-  });
-}
-
-// MODAL
-function openModal(icon,title,desc){
-  document.getElementById('modalIcon').textContent=icon;
-  document.getElementById('modalTitle').textContent=title;
-  document.getElementById('modalDesc').textContent=desc;
-  document.getElementById('modal').classList.add('active');
-}
-function closeModal(){document.getElementById('modal').classList.remove('active');}
-document.getElementById('modal').addEventListener('click',function(e){
-  if(e.target===this)closeModal();
-});
-
-// SCROLL ANIMATIONS
-const fadeEls=document.querySelectorAll('.fade-up');
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach((e,i)=>{
-    if(e.isIntersecting){
-      setTimeout(()=>e.target.classList.add('visible'),i*80);
-    }
-  });
-},{threshold:0.1});
-fadeEls.forEach(el=>obs.observe(el));
-
-// COUNTER ANIMATION
-function animCounter(el,target,suffix){
-  let cur=0;const dur=2000;const step=dur/60;
-  const inc=target/60;
-  const timer=setInterval(()=>{
-    cur+=inc;if(cur>=target){cur=target;clearInterval(timer);}
-    el.textContent=Math.floor(cur)+(suffix||'+');
-  },step);
-}
-const numObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      const el=e.target;
-      const t=parseInt(el.dataset.target);
-      const suf=el.textContent.includes('%')?'%':'+';
-      animCounter(el,t,suf);
-      numObs.unobserve(el);
-    }
-  });
-},{threshold:0.5});
-document.querySelectorAll('.num-val[data-target]').forEach(el=>numObs.observe(el));
-
-// SKILL BARS
-const skillObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.querySelectorAll('.skill-fill').forEach(bar=>{
-        bar.style.width=bar.style.getPropertyValue('--w')||bar.parentElement.previousElementSibling.querySelector('span:last-child').textContent;
-      });
-    }
-  });
-},{threshold:0.3});
-document.querySelectorAll('.skills-wrap').forEach(el=>skillObs.observe(el));
-
-// SMOOTH SERVICE CARD ONCLICK
-document.querySelectorAll('.service-card').forEach(card=>{
-  card.addEventListener('click',()=>{
-    document.getElementById('services-detail').scrollIntoView({behavior:'smooth'});
-  });
-});
+  if (isConfigured) {
+    try {
+      const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
+      const { getFirestore, collection, query, where, getDocs } = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');
+      const db = getFirestore(initializeApp(firebaseConfig));
+      const snap = await getDocs(query(collection(db, 'portfolio'), where('publicado', '==', true)));
+      const items = snap.docs.map(d => d.data()).sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0) || (b.criadoEm?.seconds ?? 0) - (a.criadoEm?.seconds ?? 0));
+      if (items.length) {
+        grid.innerHTML = items.map(it => {
+          const link = safeUrl(it.link), img = it.imagem || '';
+          const tag = link ? 'a' : 'div';
+          const attrs = link ? ` href="${esc(link)}" target="_blank" rel="noopener"` : '';
+          return `<${tag} class="pf rv in"${attrs}>
+            <div class="pf-img">${img ? `<img src="${esc(img)}" alt="${esc(it.titulo)}" loading="lazy">` : `<span class="ph">${esc((it.titulo || '').slice(0, 2))}</span>`}</div>
+            <div class="pf-meta"><h3>${esc(it.titulo)}</h3>${it.categoria ? `<span class="mono cat">${esc(it.categoria)}</span>` : ''}</div>
+            ${it.descricao ? `<p>${esc(it.descricao)}</p>` : ''}
+            ${link ? `<span class="open">Ver projeto <svg><use href="#i-arrow"/></svg></span>` : ''}
+          </${tag}>`;
+        }).join('');
+        document.getElementById('portfolio').hidden = false;
+        document.querySelectorAll('[data-pf-link]').forEach(el => el.hidden = false);
+      }
+    } catch (e) { console.warn('Portfólio indisponível:', e); }
+  }
 </script>
 </body>
 </html>
